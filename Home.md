@@ -22,9 +22,7 @@ TBD
 
 # Background
 
-It is the next generation of [heya-unify](https://www.npmjs.com/package/heya-unify).
-
-`heya-unify` was thoroughly documented in a series of blog posts:
+It is the next generation of [heya-unify](https://www.npmjs.com/package/heya-unify), which basic concepts were explained and demonstrated in the following blog posts:
 
 * [Unification for JS](https://www.lazutkin.com/blog/2014/05/18/unification-for-js/).
 * [When to unify in JS](https://www.lazutkin.com/blog/2014/06/05/when-to-unify-in-js/).
