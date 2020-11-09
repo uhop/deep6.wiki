@@ -1,4 +1,4 @@
-This function compares a JavaScript object to satisfy a certain structural pattern.
+This function compares a JavaScript object to satisfy a certain structural pattern. It can handle objects with circular dependencies.
 
 # Introduction
 
