@@ -1,4 +1,4 @@
-This function compares two JavaScript objects for deep equivalency.
+This function compares two JavaScript objects for deep equivalency. It can handle objects with circular dependencies.
 
 # Introduction
 
