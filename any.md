@@ -11,11 +11,11 @@ match({a: 1, b: 2}, {a: any}); // true
 match({a: 1, b: 2}, {b: any}); // true
 match({a: 1, b: 2}, {c: any}); // false
 
-const dict = new Map();
-dict.set('bob', 'cool').set('mike', 'cool').set('ben', 'smart');
+const group = new Map();
+group.set('bob', 'cool').set('mike', 'cool').set('ben', 'smart');
 
 const pattern = new Map([['mike', any], ['bob', 'cool']]);
 
-// do we have a mike and the cool bob?
-match(dict, pattern);          // true
+// do we have a mike and the cool bob in the group?
+match(group, pattern);          // true
 ```
