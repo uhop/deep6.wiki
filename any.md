@@ -1,4 +1,4 @@
-`any` is a special object, which matches any possible value. The same object is exported under a different alias: `_` (underscore).
+`any` is a special object, which matches any possible value. The same object is exported under a different alias: `_` (underscore). See: [_](./_).
 
 # Introduction
 
