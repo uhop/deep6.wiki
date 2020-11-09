@@ -14,7 +14,7 @@ match({a: 1, b: 2}, {c: any}); // false
 const dict = new Map();
 dict.set('bob', 'cool').set('mike', 'cool').set('ben', 'smart');
 
-const pattern = new Map([['mike', any]]);
+const pattern = new Map([['mike', any], ['bob', 'cool']]);
 
 // do we have a mike and the cool bob?
 match(dict, pattern);          // true
