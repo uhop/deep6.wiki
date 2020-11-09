@@ -8,17 +8,42 @@
   * Use it in Node or browsers without transpiling.
   * Natively supports `Map`, `Set`, typed arrays.
   * Natively supports symbols and property descriptors.
-  * Provides CommonJS modules for convenience.
-* Unification.
-  * Identifying and capturing object fragments.
+  * Presented as ES6 modules, yet provides CommonJS modules for convenience.
 * Efficient non-recursive algorithms.
   * ~500 tests to ensure correctness.
+  * Support for circular dependencies.
+  * Support for "loose" comparisons.
+* Unification.
+  * Identifying and capturing object fragments.
 
 The library is written as a collection of ES6 modules. For convenience, and to support older versions of Node, it provides a collection of CommonJS (`require()`-style) modules as well.
 
 # Documentation
 
-TBD
+Most popular functions available from the main module:
+
+* [`equal(a, b [, options)`](./equal()) &mdash; deep equality.
+* [`match(a, b [, options)`](./match()) &mdash; object pattern matching
+  * [`any`](./any) &mdash; special object that matches anything.
+* [`clone(a [, options)`](./clone()) &mdash; deep cloning.
+
+Advanced functionality:
+
+* [env](./env) &mdash; environments and variables.
+* [`unify(a, b [, env] [, options])`](./unify()) &mdash; generalized unification of objects.
+* Traverse objects:
+  * [`walk(o [, options])`](./Traverse:-walk()) &mdash; visit all primitives of an object.
+  * [`assemble(o [, env] [, options])`](./Traverse:-assemble()) &mdash; assemble an object resolving variables.
+  * [`deref(o [, env] [, options])`](./Traverse:-deref()) &mdash; assemble an object in place resolving variables.
+  * [`preprocess(o [, options])`](./Traverse:-preprocess()) &mdash; mark up objects for custom unification.
+* Useful unifiers:
+  * [`matchConditions(fn)`](./Unifiers:-matchConditions()) &mdash; match if a counterpart satisfies a given function.
+  * [`matchInstanceOf(types)`](./Unifiers:-matchInstanceOf()) &mdash; match if a counterpart is of certain instances.
+  * [`matchString(regexp [, matches] [, props])`](./Unifiers:-matchString()) &mdash; match if a counterpart satisfies a regular expression.
+  * [`matchTypeOf(types)`](./Unifiers:-matchTypeOf()) &mdash; match if a counterpart is of certain type names.
+  * [`ref(variable, value)`](./Unifiers:-ref()) &mdash; binds a variable to a value and continue comparing this values against the other object.
+* Utilities:
+  * [`replaceVars(strings, ...vars)`](./Utils:-replaceVars()) &mdash; uses a template literal to resolve variables.
 
 # Background
 
