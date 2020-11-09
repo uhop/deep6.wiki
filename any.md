@@ -1,0 +1,21 @@
+`any` is a special object, which matches any possible value. The same object is exported under a different alias: `_` (an underscore).
+
+# Introduction
+
+```js
+import {any, match} from 'deep6';
+
+match([1, 2, 3], [1, any, 3]); // true
+
+match({a: 1, b: 2}, {a: any}); // true
+match({a: 1, b: 2}, {b: any}); // true
+match({a: 1, b: 2}, {c: any}); // false
+
+const dict = new Map();
+dict.set('bob', 'cool').set('mike', 'cool').set('ben', 'smart');
+
+const pattern = new Map([['mike', any]]);
+
+// do we have a mike and the cool bob?
+match(dict, pattern);          // true
+```
