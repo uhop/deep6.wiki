@@ -17,6 +17,8 @@ match({a: 1, b: 2}, {c: any}); // false
 match({a: 1, b: 2}, any);      // true
 ```
 
+[any](./any) is used to match any possible value.
+
 # API
 
 ## `match(object, pattern [, options])`
