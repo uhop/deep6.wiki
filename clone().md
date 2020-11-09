@@ -5,8 +5,7 @@ This function creates a clone/copy of a JavaScript object. It can handle objects
 ```js
 import {clone, equal} from 'deep6';
 
-const a = {a: 1},
-  b = clone(a);
+const a = {a: 1}, b = clone(a);
 equal(a, b);                                     // true
 Object.keys(a).length === Object.keys(b).length; // true
 a.a === b.a;                                     // true
