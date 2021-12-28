@@ -22,7 +22,7 @@ match(group, pattern);          // true
 
 # Notes
 
-Implemented like that:
+The current implementation:
 
 ```js
 const _ = Symbol.for('deep6.any'),
