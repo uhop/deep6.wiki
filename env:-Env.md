@@ -79,10 +79,127 @@ The constructor takes no arguments. It initializes an empty environment object a
 
 ## `push()`
 
-This method advances `depth` by 1 and returns nothing. Computationally it is very cheap. Usually, it is used with `pop()` and `revert(depth)` described below.
+The method advances `depth` by 1 and returns nothing. Computationally it is very cheap (`O(1)`). Usually, it is used with `pop()` and `revert(depth)` described below.
 
 ## `pop()`
 
-This method reduces `depths` by 1 and returns nothing. Computationally it is inexpensive.
+The method reduces `depth` by 1 and returns nothing. While reducing the depth, it will undo all bindings that happened since the previous `push()`. Computationally it is inexpensive.
 
 It will throw an error if `depth` becomes negative.
+
+Example:
+
+```js
+env.push(); // creates new frame
+
+// multiple bindings of variables and values
+
+env.pop();
+// now we returned to the previous state
+// and can try other ways to bind variables
+```
+
+## `revert(depth)`
+
+The method reverts to the previous depth and returns nothing. While going back to the requested depth, it will undo all bindings that happened since that time. It takes the following arguments:
+
+* `depth` &mdash; an integer value of the previous depth.
+  * It will throw an error if the current depth is lower than the requested depth.
+
+Example:
+
+```js
+const depth = env.depth; // remember the current depth
+
+// multiple bindings of variables and values
+// possibly with pushing to a higher depth
+
+env.revert(depth);
+// now we returned to the previous state
+// and can try other ways to bind variables
+```
+
+## `bindVar(name1, name2)`
+
+The method declares two variables to be aliases of each other and returns nothing. Binding a value to one variable will automatically bind all its aliases. It takes the following arguments:
+
+* `name1` &mdash; a variable name as a string or a symbol.
+* `name2` &mdash; a variable name as a string or a symbol.
+
+Both names and all their existing aliases will be aliased. The procedure is completely symmetric and it doesn't matter in what order they are aliased.
+
+No checks are done that variable names are not the same nor aliased already. No checks are done to ensure that they are not bound to different values. Correctness checks should be done externally before calling the method.
+
+## `bindVal(name, value)`
+
+The method binds a variable (and all its aliases created with `bindVar()`) to a value. It takes the following arguments:
+
+* `name` &mdash; a variable name as a string or a symbol.
+* `value` &mdash; an arbitrary value.
+
+No checks are done that the variable is unbound, or bound to the same value. Correctness checks should be done externally before calling the method.
+
+## `isBound(name)`
+
+The method returns a truthy value if a variable is already bound to a value. Computationally it is very cheap (`O(1)`). It takes the following arguments:
+
+* `name` &mdash; a variable name as a string or a symbol.
+
+The current implementation:
+
+```js
+isBound(name) {
+  return name in this.values;
+}
+```
+
+## `isAlias(name1, name2)`
+
+The method returns a truthy value if variables are already aliased to each other. Computationally it is very cheap (`O(1)`). It takes the following arguments:
+
+* `name1` &mdash; a variable name as a string or a symbol.
+* `name2` &mdash; a variable name as a string or a symbol.
+
+The procedure is completely symmetric and it doesn't matter in what order they are aliased.
+
+The current implementation:
+
+```js
+isAlias(name1, name2) {
+  const u = this.variables[name2];
+  return u && u[name1] === 1;
+}
+```
+
+## `get(name)`
+
+The method returns a value bound to a variable. Computationally it is very cheap (`O(1)`). It takes the following arguments:
+
+* `name` &mdash; a variable name as a string or a symbol.
+
+No checks are done that the variable is bound. Correctness checks should be done externally before calling the method.
+
+Example:
+
+```js
+const value = 1; // some arbitrary value
+env.bindVal('a', value);
+env.get('a') === value; // true
+```
+
+The current implementation:
+
+```js
+get(name) {
+  return this.values[name];
+}
+```
+
+## `getAllValues()`
+
+This is a debugging method. It returns an array of objects with the following properties:
+
+* `name` &mdash; a variable name as a string or a symbol.
+* `value` &mdash; an arbitrary value.
+
+Only currently bound variables are listed. All aliases will be included.
