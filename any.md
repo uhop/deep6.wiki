@@ -29,4 +29,4 @@ const _ = Symbol.for('deep6.any'),
   any = _;
 ```
 
-It is defined in `env` and exposed in the main module as a convenience.
+It is defined in [`env`](./env) and exposed in the main module as a convenience.
