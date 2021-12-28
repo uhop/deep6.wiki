@@ -31,8 +31,8 @@ Example:
 
 class IsZero extends Unifier {
   unify(val, ls, rs, env) {
-    // shortcut
-    if (val === 0 || val === any || val === this) return true;
+    // shortcuts
+    if (val === 0 || val === any || val instanceof IsZero) return true;
     // actual work
     ls.push(0);
     rs.push(val);
