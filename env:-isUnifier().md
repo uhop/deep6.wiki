@@ -1,0 +1,1 @@
+This function is used to determine if an object supports a [Unifier](./env:-Unifier) protocol.
