@@ -19,3 +19,14 @@ const pattern = new Map([['mike', any], ['bob', 'cool']]);
 // do we have a mike and the cool bob in the group?
 match(group, pattern);          // true
 ```
+
+# Notes
+
+Implemented like that:
+
+```js
+const _ = Symbol.for('deep6.any'),
+  any = _;
+```
+
+It is defined in `env` and exposed in the main module as a convenience.
