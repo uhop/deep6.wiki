@@ -22,10 +22,11 @@ The library is written as a collection of ES6 modules. For convenience, and to s
 
 Most popular functions available from the [main module](./Main-module) as named properties:
 
-* [`equal(a, b [, options)`](./equal()) &mdash; deep equality. This function is the default export of the module.
-* [`match(a, b [, options)`](./match()) (or [`isShape()`](./isShape())) &mdash; object pattern matching.
+* [`equal(a, b [, options])`](./equal()) &mdash; deep equality.
+  * Also this function is the default export of the module.
+* [`match(a, b [, options])`](./match()) (or [`isShape()`](./isShape())) &mdash; object pattern matching.
   * [`any`](./any) (or [`_`](./_)) &mdash; special object that matches anything.
-* [`clone(a [, options)`](./clone()) &mdash; deep cloning.
+* [`clone(a [, options])`](./clone()) &mdash; deep cloning.
 
 Advanced functionality:
 
