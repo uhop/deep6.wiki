@@ -45,6 +45,7 @@ import unify, {open} from 'deep6/unify.js';
 !!unify(open({a: 1}), {a: 1, b: 1}); // true
 
 !!unify(open({a: 1, b: 2}), open({a: 1, c: 3})); // true
+!!unify(open({a: 1, b: 2}), open({a: 3, c: 1})); // false
 
 !!unify([1, 2], [1]);       // false
 !!unify([1, 2], open([1])); // true
@@ -70,7 +71,7 @@ const a = [1];
 !!unify([1, 2], a);       // true
 ```
 
-## How modes differ
+## How modes are compared
 
 As you can see, while comparing in the "soft" mode, objects marked as soft can be modified. Other modes ("exact" and "open") do not modify their objects.
 
@@ -87,3 +88,23 @@ Example:
 ```
 
 In order to automate marking an object recursively, there is a utility for that: [preprocess()](./Traverse:-preprocess()).
+
+# Design decisions
+
+Internally [unify()](./unify()) uses an object of class `Wrap` to indicate that an object needs a special treatment. Unwrapped objects are treated as exact.
+
+`Wrap` is not exposed directly. It is based on [Unifier](./env:-Unifier) and has the following properties:
+
+* `type` &mdash; a string, which can be either `"open"` or `"soft"`.
+* `object` &mdash; an arbitrary object, which is now wrapped.
+
+Such objects can be created by factory functions exposed by [unify module](./unify):
+
+* `open(x)` &mdash; creates a wrapper for an object `x` with type equals `"open"`.
+* `soft(x)` &mdash; creates a wrapper for an object `x` with type equals `"soft"`.
+
+The same module exposes test functions: [isWrapper()](./unify:-isWrapper()), [isOpen()](./unify:-isOpen()), [isSoft()](./unify:-isSoft()).
+
+# Custom unifiers
+
+The mechanism described above is not extensible. If you want to change how to unify your own objects, consider writing a custom unifier. See [unify.registry](./unify.registry] and [unify.filters](./unify.filters) for more details.
