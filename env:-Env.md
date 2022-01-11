@@ -177,7 +177,7 @@ The method returns a value bound to a variable. Computationally it is very cheap
 
 * `name` &mdash; a variable name as a string or a symbol.
 
-No checks are done that the variable is bound. Correctness checks should be done externally before calling the method.
+No checks are done that the variable is bound. Correctness checks should be done externally before calling the method. If a variable is not bound in the environment `get()` will return `undefined`.
 
 Example:
 
