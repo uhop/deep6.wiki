@@ -1,5 +1,7 @@
 `any` is a special object, which matches any possible value. The same object is exported under a different alias: `_` (underscore). See: [_](./_).
 
+It is defined in [`env`](./env) and exposed in the [main module](./Main-module) and [unify](./unify) as a convenience.
+
 # Introduction
 
 ```js
@@ -28,5 +30,3 @@ The current implementation:
 const _ = Symbol.for('deep6.any'),
   any = _;
 ```
-
-It is defined in [`env`](./env) and exposed in the [main module](./Main-module) and [unify](./unify) as a convenience.
