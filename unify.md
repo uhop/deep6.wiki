@@ -18,6 +18,6 @@ The following objects are exported:
   * [isOpen()](./unify:-isOpen()) &mdash; checks, if an object is wrapped as "open".
 * [soft()](./unify:-soft()) &mdash; wraps an object to be treated as "soft".
   * [isSoft()](./unify:-isSoft()) &mdash; checks, if an object is wrapped as "soft".
-* [isWrapped()](./isWrapped()) &mdash; checks, if an object is wrapped.
+* [isWrapped()](./unify:-isWrapped()) &mdash; checks, if an object is wrapped.
 
 The default export of the module is [`unify()`](./unify()).
