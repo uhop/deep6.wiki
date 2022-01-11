@@ -107,4 +107,4 @@ The same module exposes test functions: [isWrapper()](./unify:-isWrapper()), [is
 
 # Custom unifiers
 
-The mechanism described above is not extensible. If you want to change how to unify your own objects, consider writing a custom unifier. See [unify.registry](./unify.registry] and [unify.filters](./unify.filters) for more details.
+The mechanism described above is not extensible. If you want to change how to unify your own objects, consider writing a custom unifier. See [unify.registry](./unify.registry) and [unify.filters](./unify.filters) for more details.
