@@ -165,7 +165,7 @@ It is a convenience method that corresponds to [env.get(name)](./env:-Env#getnam
 
 * `env` &mdash; an environment object (see [Env](./env:-Env)).
 
-No checks are done that the variable is bound. Correctness checks should be done externally before calling the method.
+No checks are done that the variable is bound. Correctness checks should be done externally before calling the method. If a variable is not bound in the environment, `get()` will return `undefined`.
 
 Example:
 
