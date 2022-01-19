@@ -37,7 +37,7 @@ Advanced functionality:
   * [Variable](./env:-Variable) &mdash; a class to create variable objects that can be used with `Env`.
     * [isVariable(x)](./env:-isVariable()) &mdash; returns a truthy value for objects based on `Variable`.
     * [variable([name])](./env:-variable()) &mdash; creates a variable object.
-  * `any](./any) (or [_](./_)) &mdash; special object that matches anything.
+  * [any](./any) (or [_](./_)) &mdash; special object that matches anything.
 * [unify(a, b [, env] [, options])](./unify()) &mdash; generalized unification of objects.
 * Traverse objects (in `traverse/`):
   * [walk(o [, options])](./Traverse:-walk()) &mdash; visit all primitives of an object.
