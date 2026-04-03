@@ -1,4 +1,4 @@
-This is the most important algorithm of this package. It implements the first-order [unification](https://en.wikipedia.org/wiki/Unification_(computer_science)) algorithm using [environments](./env:-Env) and [variables](./env:-Variable).
+This is the most important algorithm of this package. It implements the first-order [unification](<https://en.wikipedia.org/wiki/Unification_(computer_science)>) algorithm using [environments](./env:-Env) and [variables](./env:-Variable).
 
 The unification can be imagined as an advanced version of deep equivalence. It works like that when no variables are used. With variables, it allows ignoring parts of objects or saving them to be retrieved later.
 
@@ -14,8 +14,8 @@ import unify from 'deep6/unify.js';
 
 The [main module](./Main-module) provides handy helpers based on `unify()`:
 
-* [equal()](./equal()) for deep equivalence.
-* [match()](./match()) or [isShape()](./isShape()) for pattern matching.
+- [equal()](<./equal()>) for deep equivalence.
+- [match()](<./match()>) or [isShape()](<./isShape()>) for pattern matching.
 
 # Introduction
 
@@ -33,14 +33,17 @@ const x = {a: 1, b: 2, c: ['hi!', 42, null, {}]};
 !!unify(x, open({z: 1})); // false
 !!unify(x, open({a: 2})); // false
 
-const z = {}, w = {};
+const z = {},
+  w = {};
 z.z = z;
 w.z = w;
 
 // circular dependencies
 !!unify(z, w); // true
 
-const v1 = variable(), v2 = variable(), v3 = variable();
+const v1 = variable(),
+  v2 = variable(),
+  v3 = variable();
 
 // variables
 const env = unify(x, {a: v1, b: v2, c: v3}); // truth

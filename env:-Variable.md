@@ -8,7 +8,7 @@ It is defined in [`env`](./env) and can be accessed like that:
 import {Variable} from 'deep6/env.js';
 ```
 
-Usually a helper factory function is used to create instances of `Variable`: [variable()](./env:-variable()).
+Usually a helper factory function is used to create instances of `Variable`: [variable()](<./env:-variable()>).
 
 # Introduction
 
@@ -17,8 +17,8 @@ Let's redo the example from [Env](./env:-Env):
 ```js
 const env = new Env(),
   a = new Variable('a'), // can be accessed as 'a'
-  b = new Variable(),    // anonymous
-  c = new Variable();    // anonymous
+  b = new Variable(), // anonymous
+  c = new Variable(); // anonymous
 
 a.isBound(env); // false
 b.isBound(env); // false
@@ -33,7 +33,7 @@ a.isBound(env); // true
 b.isBound(env); // false
 c.isBound(env); // false
 
-a.get(get);     // 1
+a.get(get); // 1
 
 // push a generation frame
 env.push();
@@ -62,9 +62,9 @@ a.isBound(env); // true
 b.isBound(env); // true
 c.isBound(env); // true
 
-a.get(env);     // 1
-b.get(env);     // 2
-c.get(env);     // 2
+a.get(env); // 1
+b.get(env); // 2
+c.get(env); // 2
 
 // drop a generation frame
 env.pop();
@@ -104,8 +104,8 @@ x.get(env2); // 'two'
 
 This class defines objects with the following properties:
 
-* `name` &mdash; a string or a symbol that is unique for this logical variable.
-  * It is possible to create several instances of `Variable` with the same name. In this case, logically it will be the same logical variable.
+- `name` &mdash; a string or a symbol that is unique for this logical variable.
+  - It is possible to create several instances of `Variable` with the same name. In this case, logically it will be the same logical variable.
 
 The class defines the following methods:
 
@@ -113,14 +113,14 @@ The class defines the following methods:
 
 The constructor creates a logical variable with a given name. It takes the following arguments:
 
-* `name` &mdash; an optional string or a symbol value that is unique for this logical variable. If it is not supplied or falsy (an empty string), a unique symbol value is generated.
-  * This value is stored as `name` property so it can be accessed later.
+- `name` &mdash; an optional string or a symbol value that is unique for this logical variable. If it is not supplied or falsy (an empty string), a unique symbol value is generated.
+  - This value is stored as `name` property so it can be accessed later.
 
 ## `isBound(env)`
 
 It is a convenience method that corresponds to [env.isBound(name)](./env:-Env#isboundname). The method returns a truthy value if a variable is already bound to a value. Computationally it is very cheap (`O(1)`). It takes the following arguments:
 
-* `env` &mdash; an environment object (see [Env](./env:-Env)).
+- `env` &mdash; an environment object (see [Env](./env:-Env)).
 
 The current implementation:
 
@@ -134,8 +134,8 @@ isBound(env) {
 
 It is a convenience method that corresponds to [env.isAlias(name1, name2)](./env:-Env#isaliasname1-name2). The method returns a truthy value if variables are already aliased to each other. Computationally it is very cheap (`O(1)`). It takes the following arguments:
 
-* `name` &mdash; a variable name as a string or a symbol or a `Variable` object.
-* `env` &mdash; an environment object (see [Env](./env:-Env)).
+- `name` &mdash; a variable name as a string or a symbol or a `Variable` object.
+- `env` &mdash; an environment object (see [Env](./env:-Env)).
 
 The procedure is completely symmetric:
 
@@ -163,7 +163,7 @@ isAlias(name, env) {
 
 It is a convenience method that corresponds to [env.get(name)](./env:-Env#getname). The method returns a value bound to a variable. Computationally it is very cheap (`O(1)`). It takes the following arguments:
 
-* `env` &mdash; an environment object (see [Env](./env:-Env)).
+- `env` &mdash; an environment object (see [Env](./env:-Env)).
 
 No checks are done that the variable is bound. Correctness checks should be done externally before calling the method. If a variable is not bound in the environment, `get()` will return `undefined`.
 

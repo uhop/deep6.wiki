@@ -1,4 +1,4 @@
-This document describes a concept of wrapping values for [unify()](./unify()).
+This document describes a concept of wrapping values for [unify()](<./unify()>).
 
 # Why
 
@@ -21,13 +21,13 @@ Example:
 ```js
 import unify from 'deep6/unify.js';
 
-!!unify({a: 1}, {a: 1});       // true
-!!unify({a: 1}, {a: 0});       // false
-!!unify({a: 1}, {b: 1});       // false
+!!unify({a: 1}, {a: 1}); // true
+!!unify({a: 1}, {a: 0}); // false
+!!unify({a: 1}, {b: 1}); // false
 !!unify({a: 1}, {a: 1, b: 1}); // false
 
-!!unify([1], [1]);    // true
-!!unify([1], [0]);    // false
+!!unify([1], [1]); // true
+!!unify([1], [0]); // false
 !!unify([1], [1, 2]); // false
 ```
 
@@ -40,14 +40,14 @@ Example:
 ```js
 import unify, {open} from 'deep6/unify.js';
 
-!!unify({a: 1, b: 1}, {a: 1});       // false
+!!unify({a: 1, b: 1}, {a: 1}); // false
 !!unify({a: 1, b: 1}, open({a: 1})); // true
 !!unify(open({a: 1}), {a: 1, b: 1}); // true
 
 !!unify(open({a: 1, b: 2}), open({a: 1, c: 3})); // true
 !!unify(open({a: 1, b: 2}), open({a: 3, c: 1})); // false
 
-!!unify([1, 2], [1]);       // false
+!!unify([1, 2], [1]); // false
 !!unify([1, 2], open([1])); // true
 ```
 
@@ -60,15 +60,15 @@ import unify, {soft} from 'deep6/unify.js';
 
 const x = {a: 1};
 
-!!unify({a: 1, b: 1}, x);       // false
+!!unify({a: 1, b: 1}, x); // false
 !!unify({a: 1, b: 1}, soft(x)); // true
-!!unify({a: 1, b: 1}, x);       // true
+!!unify({a: 1, b: 1}, x); // true
 
 const a = [1];
 
-!!unify([1, 2], a);       // false
+!!unify([1, 2], a); // false
 !!unify([1, 2], soft(a)); // true
-!!unify([1, 2], a);       // true
+!!unify([1, 2], a); // true
 ```
 
 ## How modes are compared
@@ -82,28 +82,28 @@ Marking something as "open" or "soft" acts only at the top level and does not pr
 Example:
 
 ```js
-!!unify([{a: 1, b: 2}, {c: 3}], [{a: 1}]);             // false
-!!unify([{a: 1, b: 2}, {c: 3}], open([{a: 1}]));       // false
+!!unify([{a: 1, b: 2}, {c: 3}], [{a: 1}]); // false
+!!unify([{a: 1, b: 2}, {c: 3}], open([{a: 1}])); // false
 !!unify([{a: 1, b: 2}, {c: 3}], open([open({a: 1})])); // true
 ```
 
-In order to automate marking an object recursively, there is a utility for that: [preprocess()](./Traverse:-preprocess()).
+In order to automate marking an object recursively, there is a utility for that: [preprocess()](<./Traverse:-preprocess()>).
 
 # Design decisions
 
-Internally [unify()](./unify()) uses an object of class `Wrap` to indicate that an object needs a special treatment. Unwrapped objects are treated as exact.
+Internally [unify()](<./unify()>) uses an object of class `Wrap` to indicate that an object needs a special treatment. Unwrapped objects are treated as exact.
 
 `Wrap` is not exposed directly. It is based on [Unifier](./env:-Unifier) and has the following properties:
 
-* `type` &mdash; a string, which can be either `"open"` or `"soft"`.
-* `object` &mdash; an arbitrary object, which is now wrapped.
+- `type` &mdash; a string, which can be either `"open"` or `"soft"`.
+- `object` &mdash; an arbitrary object, which is now wrapped.
 
 Such objects can be created by factory functions exposed by [unify module](./unify):
 
-* `open(x)` &mdash; creates a wrapper for an object `x` with type equals `"open"`.
-* `soft(x)` &mdash; creates a wrapper for an object `x` with type equals `"soft"`.
+- `open(x)` &mdash; creates a wrapper for an object `x` with type equals `"open"`.
+- `soft(x)` &mdash; creates a wrapper for an object `x` with type equals `"soft"`.
 
-The same module exposes test functions: [isWrapper()](./unify:-isWrapper()), [isOpen()](./unify:-isOpen()), [isSoft()](./unify:-isSoft()).
+The same module exposes test functions: [isWrapper()](<./unify:-isWrapper()>), [isOpen()](<./unify:-isOpen()>), [isSoft()](<./unify:-isSoft()>).
 
 # Custom unifiers
 

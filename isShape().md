@@ -1,1 +1,1 @@
-This is an alias for [`match()`](./match()).
+This is an alias for [`match()`](<./match()>).

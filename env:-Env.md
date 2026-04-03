@@ -24,7 +24,7 @@ env.isBound('a'); // true
 env.isBound('b'); // false
 env.isBound('c'); // false
 
-env.get('a');     // 1
+env.get('a'); // 1
 
 // push a generation frame
 env.push();
@@ -49,9 +49,9 @@ env.isBound('a'); // true
 env.isBound('b'); // true
 env.isBound('c'); // true
 
-env.get('a');     // 1
-env.get('b');     // 2
-env.get('c');     // 2
+env.get('a'); // 1
+env.get('b'); // 2
+env.get('c'); // 2
 
 // drop a generation frame
 env.pop();
@@ -65,9 +65,9 @@ env.isBound('c'); // false
 
 This class defines objects with the following properties:
 
-* `depth` &mdash; an integer value of the depth, which is the current generation number. The initial value is 0.
-* `variables` &mdash; an object with `null` prototype, which is used to keep track of variables, which are defined by strings or symbols. Initially, this dictionary is empty.
-* `values` &mdash; an object with `null` prototype, which is used to keep track of values corresponding to variables. Any type of value can be used. Initially, this dictionary is empty.
+- `depth` &mdash; an integer value of the depth, which is the current generation number. The initial value is 0.
+- `variables` &mdash; an object with `null` prototype, which is used to keep track of variables, which are defined by strings or symbols. Initially, this dictionary is empty.
+- `values` &mdash; an object with `null` prototype, which is used to keep track of values corresponding to variables. Any type of value can be used. Initially, this dictionary is empty.
 
 Usually `variables` and `values` are not accessed directly. `depth` can be used with the `revert(depth)` method described below.
 
@@ -103,8 +103,8 @@ env.pop();
 
 The method reverts to the previous depth and returns nothing. While going back to the requested depth, it will undo all bindings that happened since that time. It takes the following arguments:
 
-* `depth` &mdash; an integer value of the previous depth.
-  * It will throw an error if the current depth is lower than the requested depth.
+- `depth` &mdash; an integer value of the previous depth.
+  - It will throw an error if the current depth is lower than the requested depth.
 
 Example:
 
@@ -123,8 +123,8 @@ env.revert(depth);
 
 The method declares two variables to be aliases of each other and returns nothing. Binding a value to one variable will automatically bind all its aliases. It takes the following arguments:
 
-* `name1` &mdash; a variable name as a string or a symbol.
-* `name2` &mdash; a variable name as a string or a symbol.
+- `name1` &mdash; a variable name as a string or a symbol.
+- `name2` &mdash; a variable name as a string or a symbol.
 
 Both names and all their existing aliases will be aliased. The procedure is completely symmetric and it doesn't matter in what order they are aliased.
 
@@ -134,8 +134,8 @@ No checks are done that variable names are not the same nor aliased already. No 
 
 The method binds a variable (and all its aliases created with `bindVar()`) to a value. It takes the following arguments:
 
-* `name` &mdash; a variable name as a string or a symbol.
-* `value` &mdash; an arbitrary value.
+- `name` &mdash; a variable name as a string or a symbol.
+- `value` &mdash; an arbitrary value.
 
 No checks are done that the variable is unbound, or bound to the same value. Correctness checks should be done externally before calling the method.
 
@@ -143,7 +143,7 @@ No checks are done that the variable is unbound, or bound to the same value. Cor
 
 The method returns a truthy value if a variable is already bound to a value. Computationally it is very cheap (`O(1)`). It takes the following arguments:
 
-* `name` &mdash; a variable name as a string or a symbol.
+- `name` &mdash; a variable name as a string or a symbol.
 
 The current implementation:
 
@@ -157,8 +157,8 @@ isBound(name) {
 
 The method returns a truthy value if variables are already aliased to each other. Computationally it is very cheap (`O(1)`). It takes the following arguments:
 
-* `name1` &mdash; a variable name as a string or a symbol.
-* `name2` &mdash; a variable name as a string or a symbol.
+- `name1` &mdash; a variable name as a string or a symbol.
+- `name2` &mdash; a variable name as a string or a symbol.
 
 The procedure is completely symmetric and it doesn't matter in what order they are aliased.
 
@@ -175,7 +175,7 @@ isAlias(name1, name2) {
 
 The method returns a value bound to a variable. Computationally it is very cheap (`O(1)`). It takes the following arguments:
 
-* `name` &mdash; a variable name as a string or a symbol.
+- `name` &mdash; a variable name as a string or a symbol.
 
 No checks are done that the variable is bound. Correctness checks should be done externally before calling the method. If a variable is not bound in the environment, `get()` will return `undefined`.
 
@@ -199,7 +199,7 @@ get(name) {
 
 This is a debugging method. It returns an array of objects with the following properties:
 
-* `name` &mdash; a variable name as a string or a symbol.
-* `value` &mdash; an arbitrary value.
+- `name` &mdash; a variable name as a string or a symbol.
+- `value` &mdash; an arbitrary value.
 
 Only currently bound variables are listed. All aliases will be included.

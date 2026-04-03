@@ -1,4 +1,4 @@
-`any` is a special object, which matches any possible value. The same object is exported under a different alias: `_` (underscore). See: [_](./_).
+`any` is a special object, which matches any possible value. The same object is exported under a different alias: `_` (underscore). See: [\_](./_).
 
 It is defined in [`env`](./env) and exposed in the [main module](./Main-module) and [unify](./unify) as a convenience.
 
@@ -16,10 +16,13 @@ match({a: 1, b: 2}, {c: any}); // false
 const group = new Map();
 group.set('bob', 'cool').set('mike', 'cool').set('ben', 'smart');
 
-const pattern = new Map([['mike', any], ['bob', 'cool']]);
+const pattern = new Map([
+  ['mike', any],
+  ['bob', 'cool']
+]);
 
 // do we have a mike and the cool bob in the group?
-match(group, pattern);          // true
+match(group, pattern); // true
 ```
 
 # Notes

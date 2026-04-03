@@ -1,4 +1,4 @@
-This function is used to determine if an object supports a [Unifier](./env:-Unifier) protocol. It can be used by custom unifiers in some rare cases. It is used internally by [unify()](./unify()).
+This function is used to determine if an object supports a [Unifier](./env:-Unifier) protocol. It can be used by custom unifiers in some rare cases. It is used internally by [unify()](<./unify()>).
 
 `isUnifier()` is defined in [env](./env) and can be accessed like that:
 
