@@ -1,4 +1,4 @@
-This is the most important algorithm of this package. It implements the first-order [unification](<https://en.wikipedia.org/wiki/Unification_(computer_science)>) algorithm using [environments](./env:-Env) and [variables](./env:-Variable).
+This is the most important algorithm of this package. It implements the first-order [unification](<https://en.wikipedia.org/wiki/Unification_(computer_science)>) algorithm using [environments](./env-Env) and [variables](./env-Variable).
 
 The unification can be imagined as an advanced version of deep equivalence. It works like that when no variables are used. With variables, it allows ignoring parts of objects or saving them to be retrieved later.
 

@@ -87,13 +87,13 @@ Example:
 !!unify([{a: 1, b: 2}, {c: 3}], open([open({a: 1})])); // true
 ```
 
-In order to automate marking an object recursively, there is a utility for that: [preprocess()](<./Traverse:-preprocess()>).
+In order to automate marking an object recursively, there is a utility for that: [preprocess()](<./traverse-preprocess()>).
 
 # Design decisions
 
 Internally [unify()](<./unify()>) uses an object of class `Wrap` to indicate that an object needs a special treatment. Unwrapped objects are treated as exact.
 
-`Wrap` is not exposed directly. It is based on [Unifier](./env:-Unifier) and has the following properties:
+`Wrap` is not exposed directly. It is based on [Unifier](./env-Unifier) and has the following properties:
 
 - `type` &mdash; a string, which can be either `"open"` or `"soft"`.
 - `object` &mdash; an arbitrary object, which is now wrapped.

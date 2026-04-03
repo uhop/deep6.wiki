@@ -43,7 +43,7 @@ Arguments:
     - Normally symbol properties are hidden from enumerating using classical means.
   - `ignoreFunctions` &mdash; a boolean flag. When `true`, if both properties are functions, they are assumed to be equivalent automatically.
   - `loose` &mdash; a boolean flag. When `true`, primitives are compared with `==` rather than `===`.
-  - Any other properties documented in [Traverse: preprocess()](<./Traverse:-preprocess()>).
+  - Any other properties documented in [Traverse: preprocess()](<./traverse-preprocess()>).
 
   The default: `{openObjects: true, openMaps: true, openSets: true, circular: true}`.
 
@@ -51,7 +51,7 @@ The function returns a boolean value, which indicates that the first argument ma
 
 # Notes
 
-Implemented using [unify()](<./unify()>) and [Traverse: preprocess()](<./Traverse:-preprocess()>):
+Implemented using [unify()](<./unify()>) and [Traverse: preprocess()](<./traverse-preprocess()>):
 
 ```js
 const defaultMatchOptions = {openObjects: true, openMaps: true, openSets: true, circular: true};

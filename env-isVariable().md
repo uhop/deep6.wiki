@@ -1,4 +1,4 @@
-This function is used to determine if an object is of [Variable](./env:-Variable) class. It is used internally by [unify()](<./unify()>).
+This function is used to determine if an object is of [Variable](./env-Variable) class. It is used internally by [unify()](<./unify()>).
 
 `isVariable()` is defined in [env](./env) and can be accessed like that:
 

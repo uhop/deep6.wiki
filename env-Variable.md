@@ -1,6 +1,6 @@
 This is a class that defines instances of logical variables. It is one of the major parts of the unification process and logical solvers.
 
-`Variable` is based on [Unifier](./env:-Unifier) and provides a useful helpers to deal with environments (see [Env](./env:-Env) for more details).
+`Variable` is based on [Unifier](./env-Unifier) and provides a useful helpers to deal with environments (see [Env](./env-Env) for more details).
 
 It is defined in [`env`](./env) and can be accessed like that:
 
@@ -8,11 +8,11 @@ It is defined in [`env`](./env) and can be accessed like that:
 import {Variable} from 'deep6/env.js';
 ```
 
-Usually a helper factory function is used to create instances of `Variable`: [variable()](<./env:-variable()>).
+Usually a helper factory function is used to create instances of `Variable`: [variable()](<./env-variable()>).
 
 # Introduction
 
-Let's redo the example from [Env](./env:-Env):
+Let's redo the example from [Env](./env-Env):
 
 ```js
 const env = new Env(),
@@ -118,9 +118,9 @@ The constructor creates a logical variable with a given name. It takes the follo
 
 ## `isBound(env)`
 
-It is a convenience method that corresponds to [env.isBound(name)](./env:-Env#isboundname). The method returns a truthy value if a variable is already bound to a value. Computationally it is very cheap (`O(1)`). It takes the following arguments:
+It is a convenience method that corresponds to [env.isBound(name)](./env-Env#isboundname). The method returns a truthy value if a variable is already bound to a value. Computationally it is very cheap (`O(1)`). It takes the following arguments:
 
-- `env` &mdash; an environment object (see [Env](./env:-Env)).
+- `env` &mdash; an environment object (see [Env](./env-Env)).
 
 The current implementation:
 
@@ -132,10 +132,10 @@ isBound(env) {
 
 ## `isAlias(name, env)`
 
-It is a convenience method that corresponds to [env.isAlias(name1, name2)](./env:-Env#isaliasname1-name2). The method returns a truthy value if variables are already aliased to each other. Computationally it is very cheap (`O(1)`). It takes the following arguments:
+It is a convenience method that corresponds to [env.isAlias(name1, name2)](./env-Env#isaliasname1-name2). The method returns a truthy value if variables are already aliased to each other. Computationally it is very cheap (`O(1)`). It takes the following arguments:
 
 - `name` &mdash; a variable name as a string or a symbol or a `Variable` object.
-- `env` &mdash; an environment object (see [Env](./env:-Env)).
+- `env` &mdash; an environment object (see [Env](./env-Env)).
 
 The procedure is completely symmetric:
 
@@ -161,9 +161,9 @@ isAlias(name, env) {
 
 ## `get(env)`
 
-It is a convenience method that corresponds to [env.get(name)](./env:-Env#getname). The method returns a value bound to a variable. Computationally it is very cheap (`O(1)`). It takes the following arguments:
+It is a convenience method that corresponds to [env.get(name)](./env-Env#getname). The method returns a value bound to a variable. Computationally it is very cheap (`O(1)`). It takes the following arguments:
 
-- `env` &mdash; an environment object (see [Env](./env:-Env)).
+- `env` &mdash; an environment object (see [Env](./env-Env)).
 
 No checks are done that the variable is bound. Correctness checks should be done externally before calling the method. If a variable is not bound in the environment, `get()` will return `undefined`.
 
@@ -186,7 +186,7 @@ get(env) {
 
 ## `unify(val, ls, rs, env)`
 
-This method is required by [Unifier](./env:-Unifier) and used internally.
+This method is required by [Unifier](./env-Unifier) and used internally.
 
 The unification algorithm for a variable:
 

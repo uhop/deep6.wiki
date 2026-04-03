@@ -1,4 +1,4 @@
-This is a convenient factory function for [Variable](./env:-Variable) objects.
+This is a convenient factory function for [Variable](./env-Variable) objects.
 
 `variable()` is defined in [env](./env) and can be accessed like that:
 
