@@ -14,10 +14,10 @@ The following objects are exported:
     - [isVariable(x)](<./env-isVariable()>) &mdash; returns a truthy value for objects based on `Variable`.
     - [variable([name])](<./env-variable()>) &mdash; creates a variable object.
   - [any](./any) (or [\_](./_)) &mdash; special object that matches anything.
-- [open()](<./unify:-open()>) &mdash; wraps an object to be treated as "open".
-  - [isOpen()](<./unify:-isOpen()>) &mdash; checks, if an object is wrapped as "open".
-- [soft()](<./unify:-soft()>) &mdash; wraps an object to be treated as "soft".
-  - [isSoft()](<./unify:-isSoft()>) &mdash; checks, if an object is wrapped as "soft".
-- [isWrapped()](<./unify:-isWrapped()>) &mdash; checks, if an object is wrapped.
+- [open()](<./unify-open()>) &mdash; wraps an object to be treated as "open".
+  - [isOpen()](<./unify-isOpen()>) &mdash; checks, if an object is wrapped as "open".
+- [soft()](<./unify-soft()>) &mdash; wraps an object to be treated as "soft".
+  - [isSoft()](<./unify-isSoft()>) &mdash; checks, if an object is wrapped as "soft".
+- [isWrapped()](<./unify-isWrapped()>) &mdash; checks, if an object is wrapped.
 
 The default export of the module is [`unify()`](<./unify()>).
