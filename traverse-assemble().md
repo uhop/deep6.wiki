@@ -2,7 +2,7 @@ Assembles a new object by resolving variables using environment bindings.
 
 # Introduction
 
-Creates a new structure by replacing all [Variable](<./env-Variable>) instances with their bound values from an [Env](<./env-Env>). Unlike [deref()](<./traverse-deref()>), this creates a new object rather than modifying in place.
+Creates a new structure by replacing all [Variable](./env-Variable) instances with their bound values from an [Env](./env-Env). Unlike [deref()](<./traverse-deref()>), this creates a new object rather than modifying in place.
 
 ```js
 import {variable} from 'deep6/env.js';
@@ -25,7 +25,7 @@ const result = assemble(pattern, env);
 Arguments:
 
 - `source` — a required value containing variables to resolve. It can be anything.
-- `env` — an optional [Env](<./env-Env>) with variable bindings, or an options object.
+- `env` — an optional [Env](./env-Env) with variable bindings, or an options object.
 - `options` — an optional object. The following optional properties are recognized:
   - `circular` — a boolean flag to handle circular references.
   - `symbols` — a boolean flag to include symbol properties.
@@ -52,4 +52,3 @@ assemble.registry.push(MyClass, processMyClass);
 # Notes
 
 Implemented using [walk()](<./traverse-walk()>).
-

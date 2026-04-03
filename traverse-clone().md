@@ -52,4 +52,3 @@ Built-in registry handles: `Array`, `Date`, `RegExp`, `Map`, `Set`, `Promise`, `
 # Notes
 
 Implemented using [walk()](<./traverse-walk()>).
-

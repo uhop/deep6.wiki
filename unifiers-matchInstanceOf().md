@@ -25,7 +25,7 @@ Returns a `MatchInstanceOf` unifier instance.
 
 ## Class: `MatchInstanceOf`
 
-Extends [Unifier](<./env-Unifier>).
+Extends [Unifier](./env-Unifier).
 
 ### Properties
 
@@ -60,4 +60,3 @@ const isUserType = matchInstanceOf([User, Admin]);
 match(new User(), isUserType); // true
 match(new Admin(), isUserType); // true
 ```
-

@@ -12,9 +12,9 @@ import unify from 'deep6/unify.js';
 const name = variable('name');
 const pattern = {
   firstName: ref(name, 'John'),
-  lastName: ref(name, 'John'),  // Must match same value
+  lastName: ref(name, 'John'), // Must match same value
   profile: {
-    displayName: name  // Captures the value
+    displayName: name // Captures the value
   }
 };
 
@@ -28,18 +28,18 @@ unify({firstName: 'John', lastName: 'John', profile: {displayName: 'John'}}, pat
 
 Arguments:
 
-- `variable` — a required variable name (string) or [Variable](<./env-Variable>) instance to reference.
+- `variable` — a required variable name (string) or [Variable](./env-Variable) instance to reference.
 - `value` — a required value to bind to the variable.
 
 Returns a `Ref` unifier instance. Also accessible as `ref.Ref`.
 
 ## Class: `Ref`
 
-Extends [Variable](<./env-Variable>).
+Extends [Variable](./env-Variable).
 
 ### Properties
 
-- `variable` — the referenced [Variable](<./env-Variable>) instance.
+- `variable` — the referenced [Variable](./env-Variable) instance.
 - `value` — the value to bind to the variable.
 
 ### Methods
@@ -63,13 +63,15 @@ const userPattern = {
   }
 };
 
-match({
-  email: 'user@example.com',
-  contact: {email: 'user@example.com'}
-}, userPattern); // true
+match(
+  {
+    email: 'user@example.com',
+    contact: {email: 'user@example.com'}
+  },
+  userPattern
+); // true
 
 // Using with variable instances
 const ageVar = variable('age');
 const ageRef = ref(ageVar, 25);
 ```
-

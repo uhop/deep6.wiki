@@ -25,7 +25,7 @@ Returns a `MatchTypeOf` unifier instance.
 
 ## Class: `MatchTypeOf`
 
-Extends [Unifier](<./env-Unifier>).
+Extends [Unifier](./env-Unifier).
 
 ### Properties
 
@@ -54,4 +54,3 @@ const isObject = matchTypeOf('object');
 match({}, isObject); // true
 match(null, isObject); // true (typeof null === 'object')
 ```
-

@@ -22,14 +22,14 @@ const env = unify('user@example.com', matchString(/^(.+)@(.+)$/, matches));
 Arguments:
 
 - `regexp` — a required `RegExp` to match against.
-- `matches` — an optional variable name or [Variable](<./env-Variable>) to capture the full match array.
-- `props` — an optional variable name or [Variable](<./env-Variable>) to capture match properties (`index`, `input`).
+- `matches` — an optional variable name or [Variable](./env-Variable) to capture the full match array.
+- `props` — an optional variable name or [Variable](./env-Variable) to capture match properties (`index`, `input`).
 
 Returns a `MatchString` unifier instance.
 
 ## Class: `MatchString`
 
-Extends [Unifier](<./env-Unifier>). The constructor takes the same arguments as the factory function.
+Extends [Unifier](./env-Unifier). The constructor takes the same arguments as the factory function.
 
 ### Properties
 
@@ -65,4 +65,3 @@ const matcher = {
 const env = unify('user@example.com', matcher);
 // All variables bound to captured values
 ```
-

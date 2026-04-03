@@ -8,10 +8,13 @@ This is the foundation traversal module used by `clone`, `assemble`, `deref`, an
 import walk from 'deep6/traverse/walk.js';
 
 const result = [];
-walk({a: 1, b: {c: 2}}, {
-  processOther: (v, ctx) => result.push(v),
-  circular: true
-});
+walk(
+  {a: 1, b: {c: 2}},
+  {
+    processOther: (v, ctx) => result.push(v),
+    circular: true
+  }
+);
 // result contains all primitive values
 ```
 
@@ -52,4 +55,3 @@ Arguments:
 - `setObject` — sets up circular reference handling.
 - `registry` — default registry of type handlers.
 - `filters` — default filter functions.
-

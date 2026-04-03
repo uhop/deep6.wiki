@@ -2,7 +2,7 @@ Template literal function that replaces variables with their bound values.
 
 # Introduction
 
-Creates a template string function that substitutes [Variable](<./env-Variable>) instances and variable names with their bound values from an [Env](<./env-Env>). Useful for debugging or generating strings from unified variables.
+Creates a template string function that substitutes [Variable](./env-Variable) instances and variable names with their bound values from an [Env](./env-Env). Useful for debugging or generating strings from unified variables.
 
 ```js
 import replaceVars from 'deep6/utils/replaceVars.js';
@@ -24,7 +24,7 @@ const result = template`The answer is ${x} and ${y}!`;
 
 Arguments:
 
-- `env` — a required [Env](<./env-Env>) containing variable bindings.
+- `env` — a required [Env](./env-Env) containing variable bindings.
 
 Returns a template literal function.
 
@@ -38,7 +38,7 @@ The returned function has the signature:
 
 - `strings` — the template string parts (provided by JS engine).
 - `vars` — interpolated values which can be:
-  - [Variable](<./env-Variable>) instances — replaced with `variable.get(env)`.
+  - [Variable](./env-Variable) instances — replaced with `variable.get(env)`.
   - `string`, `number`, `symbol` — treated as variable names, replaced with `env.values[name]`.
   - Any other value — converted to string directly.
 
@@ -67,4 +67,3 @@ t`${x} + ${y} = ${42 + 42}`; // "42 + world = 84"
 const result = unify(pattern, data);
 console.log(t`Matched: x=${x}, y=${y}`);
 ```
-
