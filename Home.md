@@ -45,7 +45,7 @@ Advanced functionality:
   - [deref(o [, env] [, options])](<./traverse-deref()>) &mdash; assemble an object in place resolving variables.
   - [preprocess(o [, options])](<./traverse-preprocess()>) &mdash; mark up objects for custom unification.
 - Useful unifiers (in `unifiers/`):
-  - [matchConditions(fn)](<./unifiers-matchConditions()>) &mdash; match if a counterpart satisfies a given function.
+  - [matchCondition(fn)](<./unifiers-matchCondition()>) &mdash; match if a counterpart satisfies a given function.
   - [matchInstanceOf(types)](<./unifiers-matchInstanceOf()>) &mdash; match if a counterpart is of certain instances.
   - [matchString(regexp [, matches] [, props])](<./unifiers-matchString()>) &mdash; match if a counterpart satisfies a regular expression.
   - [matchTypeOf(types)](<./unifiers-matchTypeOf()>) &mdash; match if a counterpart is of certain type names.
