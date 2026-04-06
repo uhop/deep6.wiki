@@ -39,8 +39,9 @@ Advanced functionality:
 - [unify(a, b [, env] [, options])](<./unify()>) &mdash; generalized unification of objects.
 - Traverse objects (in `traverse/`):
   - [walk(o [, options])](<./traverse-walk()>) &mdash; visit all primitives of an object.
+  - [clone(source [, env] [, options])](<./traverse-clone()>) &mdash; deep cloning with full control (underlying implementation).
   - [assemble(o [, env] [, options])](<./traverse-assemble()>) &mdash; assemble an object resolving variables.
-  - [deref(o [, env] [, options])](<./traverse-deref()>) &mdash; assemble an object in place resolving variables.
+  - [deref(o [, env] [, options])](<./traverse-deref()>) &mdash; dereference variables in an object in place.
   - [preprocess(o [, options])](<./traverse-preprocess()>) &mdash; mark up objects for custom unification.
 - Useful unifiers (in `unifiers/`):
   - [matchCondition(fn)](<./unifiers-matchCondition()>) &mdash; match if a counterpart satisfies a given function.

@@ -19,5 +19,7 @@ The following objects are exported:
 - [soft()](<./unify-soft()>) &mdash; wraps an object to be treated as "soft".
   - [isSoft()](<./unify-isSoft()>) &mdash; checks, if an object is wrapped as "soft".
 - [isWrapped()](<./unify-isWrapped()>) &mdash; checks, if an object is wrapped.
+- `unify.registry` &mdash; flat array of Constructor/handler pairs for custom type unification. See [unify()](<./unify()>).
+- `unify.filters` &mdash; flat array of predicate/handler pairs for custom filter-based unification. See [unify()](<./unify()>).
 
 The default export of the module is [`unify()`](<./unify()>).
