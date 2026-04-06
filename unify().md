@@ -4,7 +4,7 @@ The unification can be imagined as an advanced version of deep equivalence. It w
 
 The function can deal with incomplete (open) objects and circular references. See [Wrapping](./Wrapping) for details on open/soft matching modes.
 
-Out of the box it can compare all builtin JavaScript types (numbers, strings, boolean values, symbols, bigints, undefined values), arrays, common objects, and objects of the following builtin classes: `Date`, `RegExp`, `Int8Array`, `Uint8Array`, `Uint8ClampedArray`, `Int16Array`, `Uint16Array`, `Int32Array`, `Uint32Array`, `Float32Array`, `Float64Array`, `BigInt64Array`, `BigUint64Array`, `DataView`, `ArrayBuffer`, `Set`, `Map`. This list can be extended for any custom class.
+Out of the box it can compare all builtin JavaScript types (numbers, strings, boolean values, symbols, bigints, undefined values), arrays, common objects, and objects of the following builtin classes: `Date`, `RegExp`, `Int8Array`, `Uint8Array`, `Uint8ClampedArray`, `Int16Array`, `Uint16Array`, `Int32Array`, `Uint32Array`, `Float32Array`, `Float64Array`, `BigInt64Array`, `BigUint64Array`, `DataView`, `ArrayBuffer`, `Set`, `Map`, `URL`. This list can be extended for any custom class.
 
 It is defined in [`unify`](./unify) and can be accessed like that:
 
@@ -84,7 +84,7 @@ A flat array of Constructor/handler pairs used to unify registered types: `[Type
 
 Each handler has the signature `(l, r, ls, rs, env) => boolean`. It should return `true` on success and `false` on failure. To delegate deep comparison of sub-values, push them to `ls` and `rs`.
 
-Built-in entries handle: `Date`, `RegExp`, typed arrays, `DataView`, `ArrayBuffer`, `Set`, `Map`.
+Built-in entries handle: `Date`, `RegExp`, typed arrays, `DataView`, `ArrayBuffer`, `Set`, `Map`, `URL`.
 
 Plain objects (prototype `Object.prototype` or `null`) and arrays are fast-pathed and skip the registry. To match plain objects by a custom criterion, use `unify.filters` instead.
 
