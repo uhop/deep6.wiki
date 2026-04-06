@@ -34,12 +34,24 @@ Arguments:
   - `processObject` — a custom object processor.
   - `processOther` — a custom value processor.
   - `processCircular` — a custom circular reference processor.
+  - `registry` — a custom type handler registry (flat array of Constructor/handler pairs). See [walk()](<./traverse-walk()>).
+  - `filters` — custom filter functions. See [walk()](<./traverse-walk()>).
 
 The function returns a preprocessed pattern ready for [unify()](<./unify()>).
 
 # Registry
 
-The preprocess module exports `registry` and `filters` arrays for custom type handling.
+The preprocess module exports `registry` and `filters` arrays for custom type handling:
+
+```js
+import preprocess from 'deep6/traverse/preprocess.js';
+
+// Custom type: pass through without wrapping
+import {processOther} from 'deep6/traverse/walk.js';
+preprocess.registry.push(MyClass, processOther);
+```
+
+Built-in registry handles: `Command`, `Array`, `Variable`, `Unifier`, `Date`, `RegExp`, `Map`, `Set`, `URL`, `Promise`, typed arrays, `DataView`, `ArrayBuffer`. Non-container types pass through unchanged.
 
 # Notes
 

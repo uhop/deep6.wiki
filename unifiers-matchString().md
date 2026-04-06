@@ -43,25 +43,32 @@ Extends [Unifier](./env-Unifier). The constructor takes the same arguments as th
   - Returns the match result (truthy) on success.
   - Returns `false` if `val` is a Variable or doesn't match.
 
-# Example
+# Examples
+
+Capture groups with variables:
 
 ```js
 import matchString from 'deep6/unifiers/matchString.js';
-import {variable} from 'deep6/env.js';
+import {variable, any} from 'deep6/env.js';
 import unify from 'deep6/unify.js';
 
-const emailPattern = {
-  local: variable('local'),
-  domain: variable('domain'),
-  full: variable('full')
-};
+// Capture email parts using regex groups
+const matches = variable('matches');
+const env = unify('user@example.com', matchString(/^(.+)@(.+)$/, matches));
+// matches.get(env) === ['user@example.com', 'user', 'example.com']
 
-const matcher = {
-  local: matchString(/^[^@]+/, emailPattern.local),
-  domain: matchString(/@[^@]+$/, emailPattern.domain),
-  full: matchString(/^.+@.+$/, emailPattern.full)
-};
+// Capture specific groups into individual variables
+const user = variable('user');
+const domain = variable('domain');
+const env2 = unify('user@example.com', matchString(/^(.+)@(.+)$/, [any, user, domain]));
+// user.get(env2) === 'user'
+// domain.get(env2) === 'example.com'
+```
 
-const env = unify('user@example.com', matcher);
-// All variables bound to captured values
+Capture match properties:
+
+```js
+const props = variable('props');
+const env3 = unify('hello world', matchString(/world/, null, props));
+// props.get(env3) === {index: 6, input: 'hello world'}
 ```

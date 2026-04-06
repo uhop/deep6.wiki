@@ -29,14 +29,14 @@ Arguments:
   - `processObject` — a custom object processor function.
   - `processOther` — a custom value processor function.
   - `processCircular` — a custom circular reference processor.
-  - `registry` — a custom type handler registry (flat array of Constructor/handler pairs).
-  - `filters` — custom filter functions.
+  - `registry` — a custom type handler registry (flat array of Constructor/handler pairs). See [walk()](<./traverse-walk()>).
+  - `filters` — custom filter functions `(value, context) => boolean`. Return `true` to indicate the value was handled. See [walk()](<./traverse-walk()>).
 
 The function returns a deep clone of `source`.
 
 # Registry
 
-The clone module exports a `registry` for extending clone behavior:
+The clone module exports `registry` and `filters` arrays for extending clone behavior. Each registry handler receives `(val, context)` and must push the cloned value to `context.stackOut`:
 
 ```js
 import clone from 'deep6/traverse/clone.js';
