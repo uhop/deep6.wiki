@@ -108,7 +108,8 @@ Filters are checked after the registry. They are useful when matching is not bas
 ```js
 unify.filters.push(
   (l, r) => l.flag || r.flag, // test
-  (l, r, ls, rs, env) => {    // handler
+  (l, r, ls, rs, env) => {
+    // handler
     ls.push(l.name);
     rs.push(r.name);
     return true;
