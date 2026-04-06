@@ -86,6 +86,8 @@ Each handler has the signature `(l, r, ls, rs, env) => boolean`. It should retur
 
 Built-in entries handle: `Date`, `RegExp`, typed arrays, `DataView`, `ArrayBuffer`, `Set`, `Map`.
 
+Plain objects (prototype `Object.prototype` or `null`) and arrays are fast-pathed and skip the registry. To match plain objects by a custom criterion, use `unify.filters` instead.
+
 Extend with:
 
 ```js
