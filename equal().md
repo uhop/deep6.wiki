@@ -27,6 +27,7 @@ Arguments:
     - Normally symbol properties are hidden from enumerating using classical means.
   - `ignoreFunctions` &mdash; a boolean flag. When `true`, if both properties are functions, they are assumed to be equivalent automatically.
   - `loose` &mdash; a boolean flag. When `true`, primitives are compared with `==` rather than `===`.
+  - `signedZero` &mdash; a boolean flag. When `true`, `+0` and `-0` are treated as different values.
   - Any other properties documented in [unify()](<./unify()>).
 
   The default: `{circular: true}`.

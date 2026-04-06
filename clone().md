@@ -26,7 +26,7 @@ Arguments:
   - `circular` &mdash; a boolean flag. When `true`, special algorithms are used to detect internal loops in `a`.
     - It is totally safe to turn it on for all objects, but checks will require more memory and more CPU.
       In some cases, for performance reasons, you may want to turn it off.
-  - `symbols` &mdash; a boolean flag. When `true`, symbol properties would be clones as well.
+  - `symbols` &mdash; a boolean flag. When `true`, symbol properties are cloned as well.
     - Normally symbol properties are hidden from enumerating using classical means.
   - `allProps` &mdash; a boolean flag. When `true`, non-enumerable properties are cloned as well.
   - Any other properties documented in [Traverse: clone()](<./traverse-clone()>).

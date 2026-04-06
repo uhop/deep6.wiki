@@ -15,22 +15,22 @@ const cloned = clone(original);
 
 # API
 
-## `clone(source [, contextOrEnv] [, options])`
+## `clone(source [, env] [, options])`
 
 Arguments:
 
 - `source` — a required value to clone. It can be anything.
-- `contextOrEnv` — an optional environment or context object (deprecated, use options instead).
+- `env` — an optional [Env](./env-Env) for resolving variables during cloning, or an options object.
 - `options` — an optional object. The following optional properties are recognized:
   - `circular` — a boolean flag. When `true`, handles circular references correctly.
   - `symbols` — a boolean flag. When `true`, clones symbol properties.
   - `allProps` — a boolean flag. When `true`, clones non-enumerable properties.
-  - `loose` — a boolean flag. When `true`, uses loose equality for primitives.
-  - `ignoreFunctions` — a boolean flag. When `true`, ignores function properties.
   - `context` — a custom context object for processors.
   - `processObject` — a custom object processor function.
   - `processOther` — a custom value processor function.
   - `processCircular` — a custom circular reference processor.
+  - `registry` — a custom type handler registry (flat array of Constructor/handler pairs).
+  - `filters` — custom filter functions.
 
 The function returns a deep clone of `source`.
 

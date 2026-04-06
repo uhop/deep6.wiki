@@ -2,7 +2,7 @@ Wraps an object to be treated as "soft" during unification.
 
 # Introduction
 
-Marks an object as "soft" - a variant of open matching that is more permissive. Unlike "open" which requires exact value matches for existing properties, "soft" allows more flexible matching semantics.
+Marks an object as "soft" — bidirectional open matching that merges missing properties from each side. When two soft objects are unified, each gains the other's unique properties.
 
 ```js
 import {soft} from 'deep6/unify.js';
@@ -27,11 +27,13 @@ Returns a wrapped version of `o` that will be treated as "soft" during unificati
 
 # Details
 
-Soft matching is primarily used internally for preprocessing patterns. When an object is marked as "soft":
+When an object is marked as "soft":
 
-- It can match counterparts with additional properties/elements (like "open")
-- The matching semantics are more relaxed for certain edge cases
-- Used by [preprocess()](<./traverse-preprocess()>) when preparing patterns
+- Common properties are compared normally.
+- Extra properties on either side are copied to the other side.
+- The soft object is mutated to collect all properties after unification.
+
+This is useful for accumulating properties across multiple unifications. See [Wrapping](./Wrapping) for detailed examples.
 
 # See Also
 

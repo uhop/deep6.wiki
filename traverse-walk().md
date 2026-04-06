@@ -29,8 +29,8 @@ Arguments:
   - `processObject` — a function called for each object encountered.
   - `processOther` — a function called for non-object values.
   - `processCircular` — a function called when circular references are detected.
-  - `registry` — an array of `[Constructor, handler]` pairs for custom types.
-  - `filters` — an array of predicate functions to skip processing.
+  - `registry` — a flat array of Constructor/handler pairs: `[Type1, handler1, Type2, handler2, ...]`. Extend with `registry.push(Type, handler)`.
+  - `filters` — an array of predicate functions. Return `true` to indicate the value was handled.
   - `circular` — a boolean flag to enable circular reference detection.
   - `symbols` — a boolean flag to include symbol properties.
   - `allProps` — a boolean flag to include non-enumerable properties.

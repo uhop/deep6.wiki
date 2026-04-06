@@ -36,6 +36,8 @@ Arguments:
     which causes to ignore the corresponding extra properties in `object`. Otherwise, all maps should match exactly.
   - `openSets` &mdash; a boolean flag. When `true` all sets in `pattern` are treated as incomplete,
     which causes to ignore the corresponding extra properties in `object`. Otherwise, all sets should match exactly.
+  - `openArrays` &mdash; a boolean flag. When `true` all arrays in `pattern` are treated as incomplete,
+    which causes to ignore extra trailing elements in `object`.
   - `circular` &mdash; a boolean flag. When `true`, special algorithms are used to detect internal loops in objects.
     - It is totally safe to turn it on for all objects, but checks will require more memory and more CPU.
       In some cases, for performance reasons, you may want to turn it off.

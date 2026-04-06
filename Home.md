@@ -8,15 +8,13 @@
   - Use it in Node or browsers without transpiling.
   - Natively supports `Map`, `Set`, typed arrays.
   - Natively supports symbols and property descriptors.
-  - Presented as ES6 modules, yet provides CommonJS modules for convenience.
+  - Presented as ES6 modules.
 - Efficient non-recursive algorithms.
-  - ~500 tests to ensure correctness.
+  - ~550 tests to ensure correctness.
   - Support for circular dependencies.
   - Support for "loose" comparisons.
 - Unification.
   - Identifying and capturing object fragments.
-
-The library is written as a collection of ES6 modules. For convenience, and to support older versions of Node, it provides a collection of CommonJS (`require()`-style) modules as well.
 
 # Documentation
 
@@ -51,7 +49,7 @@ Advanced functionality:
   - [matchTypeOf(types)](<./unifiers-matchTypeOf()>) &mdash; match if a counterpart is of certain type names.
   - [ref(variable, value)](<./unifiers-ref()>) &mdash; binds a variable to a value and continue comparing this values against the other object.
 - Utilities (in `utils/`):
-  - [replaceVars(strings, ...vars)](<./utils-replaceVars()>) &mdash; uses a template literal to resolve variables.
+  - [replaceVars(env)](<./utils-replaceVars()>) &mdash; creates a template literal function that resolves variables.
 
 # Background
 

@@ -4,7 +4,7 @@ The unification can be imagined as an advanced version of deep equivalence. It w
 
 The function can deal with incomplete (open) objects and circular references (see below for more details).
 
-Out of the box it can compare all builtin JavaScript types (numbers, strings, boolean values, symbols, bigints, undefined values), arrays, common objects, and objects of the following builtin classes: `Date`, `RegExp`, `Int8Array`, `Uint8Array`, `Uint8ClampedArray`, `Int16Array`, `Uint16Array`, `Int32Array`, `Uint32Array`, `Float32Array`, `Float64Array`, `BigInt64Array`, `BigUint64Array`, `DataView`, `ArrayBuffer`, `Set`, `Map`. These list can be extended for any custom class.
+Out of the box it can compare all builtin JavaScript types (numbers, strings, boolean values, symbols, bigints, undefined values), arrays, common objects, and objects of the following builtin classes: `Date`, `RegExp`, `Int8Array`, `Uint8Array`, `Uint8ClampedArray`, `Int16Array`, `Uint16Array`, `Int32Array`, `Uint32Array`, `Float32Array`, `Float64Array`, `BigInt64Array`, `BigUint64Array`, `DataView`, `ArrayBuffer`, `Set`, `Map`. This list can be extended for any custom class.
 
 It is defined in [`unify`](./unify) and can be accessed like that:
 
@@ -39,7 +39,7 @@ z.z = z;
 w.z = w;
 
 // circular dependencies
-!!unify(z, w); // true
+!!unify(z, w, {circular: true}); // true
 
 const v1 = variable(),
   v2 = variable(),

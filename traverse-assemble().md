@@ -30,12 +30,12 @@ Arguments:
   - `circular` — a boolean flag to handle circular references.
   - `symbols` — a boolean flag to include symbol properties.
   - `allProps` — a boolean flag to include non-enumerable properties.
-  - `loose` — a boolean flag for loose equality.
-  - `ignoreFunctions` — a boolean flag to ignore function properties.
   - `context` — a custom context object.
   - `processObject` — a custom object processor.
   - `processOther` — a custom value processor.
   - `processCircular` — a custom circular reference processor.
+  - `registry` — a custom type handler registry (flat array of Constructor/handler pairs).
+  - `filters` — custom filter functions.
 
 The function returns a new value with all variables replaced.
 

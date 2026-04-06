@@ -103,8 +103,8 @@ Such objects can be created by factory functions exposed by [unify module](./uni
 - `open(x)` &mdash; creates a wrapper for an object `x` with type equals `"open"`.
 - `soft(x)` &mdash; creates a wrapper for an object `x` with type equals `"soft"`.
 
-The same module exposes test functions: [isWrapper()](<./unify:-isWrapper()>), [isOpen()](<./unify:-isOpen()>), [isSoft()](<./unify:-isSoft()>).
+The same module exposes test functions: [isWrapped()](<./unify-isWrapped()>), [isOpen()](<./unify-isOpen()>), [isSoft()](<./unify-isSoft()>).
 
 # Custom unifiers
 
-The mechanism described above is not extensible. If you want to change how to unify your own objects, consider writing a custom unifier. See [unify.registry](./unify.registry) and [unify.filters](./unify.filters) for more details.
+The wrapping mechanism described above is not extensible. To change how your own objects are unified, write a custom unifier (see [Unifier](./env-Unifier)) or extend `unify.registry`/`unify.filters` (see [unify()](<./unify()>)).

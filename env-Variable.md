@@ -33,7 +33,7 @@ a.isBound(env); // true
 b.isBound(env); // false
 c.isBound(env); // false
 
-a.get(get); // 1
+a.get(env); // 1
 
 // push a generation frame
 env.push();
@@ -48,9 +48,9 @@ a.isBound(env); // true
 b.isBound(env); // false
 c.isBound(env); // false
 
-env.isAlias(a, b); // false
-env.isAlias(b, c); // true
-env.isAlias(c, a); // false
+env.isAlias(a.name, b.name); // false
+env.isAlias(b.name, c.name); // true
+env.isAlias(c.name, a.name); // false
 
 a.isAlias(b, env); // false
 b.isAlias(c, env); // true
