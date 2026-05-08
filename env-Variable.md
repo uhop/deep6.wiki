@@ -5,7 +5,7 @@ This is a class that defines instances of logical variables. It is one of the ma
 It is defined in [`env`](./env) and can be accessed like that:
 
 ```js
-import {Variable} from 'deep6/env.js';
+import {Env, Variable} from 'deep6/env.js';
 ```
 
 Usually a helper factory function is used to create instances of `Variable`: [variable()](<./env-variable()>).

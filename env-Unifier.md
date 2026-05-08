@@ -3,7 +3,7 @@ This is a technical class that is used as a marker (a base) for all unifiers. It
 It is defined in [env](./env) and can be accessed like that:
 
 ```js
-import {Unifier} from 'deep6/env.js';
+import {Unifier, any} from 'deep6/env.js';
 ```
 
 The current definition:

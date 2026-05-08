@@ -47,7 +47,7 @@ clone.registry.push(MyClass, (val, context) => {
 });
 ```
 
-Built-in registry handles: `Array`, `Date`, `RegExp`, `Map`, `Set`, `URL`, `Promise`, `Variable`, typed arrays, `ArrayBuffer`, `DataView`, and `Unifier`.
+Built-in registry handles: `Command`, `Array`, `Variable`, `Unifier`, `Date`, `RegExp`, `Map`, `Promise`, `URL`, `Set`, typed arrays, `DataView`, and `ArrayBuffer`.
 
 # Notes
 

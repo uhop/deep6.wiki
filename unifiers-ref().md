@@ -31,7 +31,14 @@ Arguments:
 - `variable` — a required variable name (string) or [Variable](./env-Variable) instance to reference.
 - `value` — a required value to bind to the variable.
 
-Returns a `Ref` unifier instance. Also accessible as `ref.Ref`.
+Returns a `Ref` unifier instance. The `Ref` class is exported as a named export of the module, and is also accessible as `ref.Ref`.
+
+```js
+import ref, {Ref} from 'deep6/unifiers/ref.js';
+
+const r = ref('name', 42);
+r instanceof Ref; // true
+```
 
 ## Class: `Ref`
 
