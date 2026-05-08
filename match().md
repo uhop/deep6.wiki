@@ -47,7 +47,7 @@ Arguments:
   - `loose` &mdash; a boolean flag. When `true`, primitives are compared with `==` rather than `===`.
   - Any other properties documented in [Traverse: preprocess()](<./traverse-preprocess()>).
 
-  The default: `{openObjects: true, openMaps: true, openSets: true, circular: true}`.
+  The default: `{openObjects: true, openArrays: true, openMaps: true, openSets: true, circular: true}`.
 
 The function returns a boolean value, which indicates that the first argument matches the second.
 
@@ -56,12 +56,17 @@ The function returns a boolean value, which indicates that the first argument ma
 Implemented using [unify()](<./unify()>) and [Traverse: preprocess()](<./traverse-preprocess()>):
 
 ```js
-const defaultMatchOptions = {openObjects: true, openMaps: true, openSets: true, circular: true};
-const match = (object, pattern, options = defaultMatchOptions) =>
-  !!unify(object, preprocess(pattern, options), null, {
-    circular: options.circular,
-    symbols: options.symbols,
-    loose: options.loose,
-    ignoreFunctions: options.ignoreFunctions
-  });
+const defaultMatchOptions = {openObjects: true, openArrays: true, openMaps: true, openSets: true, circular: true};
+const match = (object, pattern, options = defaultMatchOptions) => {
+  const processedPattern = preprocess(pattern, options),
+    unifyOptions = {
+      circular: options.circular,
+      symbols: options.symbols,
+      loose: options.loose,
+      ignoreFunctions: options.ignoreFunctions
+    };
+  return !!unify(object, processedPattern, null, unifyOptions);
+};
 ```
+
+The `open*` flags drive [`preprocess()`](<./traverse-preprocess()>), which wraps the pattern's containers with [`open()`](./unify-open). They are not forwarded to `unify()` directly &mdash; the open semantics rides on the wrapped pattern.

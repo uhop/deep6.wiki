@@ -55,4 +55,4 @@ Built-in registry handles: `Command`, `Array`, `Variable`, `Unifier`, `Date`, `R
 
 # Notes
 
-Implemented using [walk()](<./traverse-walk()>). The main [match()](<./match()>) function uses this internally with `{openObjects: true, openMaps: true, openSets: true}` by default.
+Implemented using [walk()](<./traverse-walk()>). The main [match()](<./match()>) function uses this internally with `{openObjects: true, openArrays: true, openMaps: true, openSets: true, circular: true}` by default.

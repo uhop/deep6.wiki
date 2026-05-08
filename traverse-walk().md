@@ -118,4 +118,6 @@ All exports are named. The default export is `walk`.
 
 # Notes
 
-Built-in registry handles: `Command`, `Array`, `Date`, `RegExp`, `Map`, `Set`, `URL`, `Promise`, typed arrays, `DataView`, `ArrayBuffer`. Most non-container types use `nop` (no-op) which skips traversal into the object.
+Built-in registry handles: `Command`, `Array`, `Date`, `RegExp`, `Map`, `Set`, `URL`, `Promise`, typed arrays, `DataView`, `ArrayBuffer`. Of these, only `Array` and `Map` actually recurse into children (via `processObject`/`processMap`); `Date`, `RegExp`, `Set`, `Promise`, `URL`, typed arrays, `DataView`, and `ArrayBuffer` are mapped to `nop` (no traversal). The default `processObject` handles plain objects (those not matched by the registry) and is what makes naked `{...}` and `[...]` recurse.
+
+Cycle detection only fires for the recursing types &mdash; tracking atomic-leaf values would spuriously rewrite reused leaves as `Circular` placeholders on second visit. If a custom registry handler recurses into children (pushes onto `context.stack`), the type it handles is implicitly considered recursable.
