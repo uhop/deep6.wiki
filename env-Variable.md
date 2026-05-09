@@ -126,7 +126,7 @@ The current implementation:
 
 ```js
 isBound(env) {
-  return this.name in env.values;
+  return env.isBound(this.name);
 }
 ```
 
@@ -154,8 +154,7 @@ The current implementation:
 
 ```js
 isAlias(name, env) {
-  const u = env.variables[this.name];
-  return u && u[name instanceof Variable ? name.name : name] === 1;
+  return env.isAlias(name instanceof Variable ? name.name : name, this.name);
 }
 ```
 
@@ -180,7 +179,7 @@ The current implementation:
 
 ```js
 get(env) {
-  return env.values[this.name];
+  return env.get(this.name);
 }
 ```
 

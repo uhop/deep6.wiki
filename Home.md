@@ -29,10 +29,12 @@ Most popular functions available from the [main module](./Main-module) as named 
 Advanced functionality:
 
 - [env](./env) &mdash; environments and variables:
-  - [Env](./env-Env) &mdash; a class to create an environment object.
+  - [EnvLike](./env-EnvLike) &mdash; the method contract every environment implementation satisfies.
+  - [Env](./env-Env) &mdash; the default proto-chain implementation.
+  - [EnvMap](./env-EnvMap) &mdash; the Map-stack sibling implementation; faster on accumulating-symbol workloads.
   - [Unifier](./env-Unifier) &mdash; an interface for custom unifiers.
     - [isUnifier(x)](<./env-isUnifier()>) &mdash; returns a truthy value for objects based on `Unifier`.
-  - [Variable](./env-Variable) &mdash; a class to create variable objects that can be used with `Env`.
+  - [Variable](./env-Variable) &mdash; a class to create variable objects that can be used with any `EnvLike` environment.
     - [isVariable(x)](<./env-isVariable()>) &mdash; returns a truthy value for objects based on `Variable`.
     - [variable([name])](<./env-variable()>) &mdash; creates a variable object.
   - [any](./any) (or [\_](./_)) &mdash; special object that matches anything.

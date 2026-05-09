@@ -6,10 +6,14 @@ import {any} from 'deep6/env.js';
 
 The following objects are defined:
 
-- [Env](./env-Env) &mdash; a class to create an environment object.
+- [EnvLike](./env-EnvLike) &mdash; the method contract every environment implementation satisfies (TypeScript-only type).
+- [Env](./env-Env) &mdash; the default proto-chain implementation.
+- [EnvMap](./env-EnvMap) &mdash; the Map-stack sibling implementation; lives in `deep6/env-map.js`.
 - [Unifier](./env-Unifier) &mdash; an interface for custom unifiers.
   - [isUnifier(x)](<./env-isUnifier()>) &mdash; returns a truthy value for objects based on `Unifier`.
-- [Variable](./env-Variable) &mdash; a class to create variable objects that can be used with `Env`.
+- [Variable](./env-Variable) &mdash; a class to create variable objects that can be used with any `EnvLike` environment.
   - [isVariable(x)](<./env-isVariable()>) &mdash; returns a truthy value for objects based on `Variable`.
   - [variable([name])](<./env-variable()>) &mdash; creates a variable object.
 - [any](./any) (or [\_](./_)) &mdash; special object that matches anything.
+
+Shared primitives (`Unifier`, `Variable`, `_`, `any` and their helpers) also live in `deep6/env-shared.js`. Both `deep6/env.js` and `deep6/env-map.js` re-export them, so existing `import {…} from 'deep6/env.js'` keeps working unchanged.

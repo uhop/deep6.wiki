@@ -1,5 +1,7 @@
 This class is used to create environment objects. An environment allows binding variables to values or other variables, check if a variable is bound (only unbound variables can be bound), and rollback bindings in a generational fashion. This functionality is very important for a solver.
 
+`Env` is the proto-chain reference implementation of the [EnvLike](./env-EnvLike) contract. [EnvMap](./env-EnvMap) is a sibling Map-stack implementation; both are interchangeable and selectable per `unify()` call.
+
 It is defined in [`env`](./env) and can be accessed like that:
 
 ```js
@@ -63,13 +65,12 @@ env.isBound('c'); // false
 
 # Class: `Env`
 
-This class defines objects with the following properties:
+This class defines objects with the following public properties:
 
-- `depth` &mdash; an integer value of the depth, which is the current generation number. The initial value is 0.
-- `variables` &mdash; an object with `null` prototype, which is used to keep track of variables, which are defined by strings or symbols. Initially, this dictionary is empty.
-- `values` &mdash; an object with `null` prototype, which is used to keep track of values corresponding to variables. Any type of value can be used. Initially, this dictionary is empty.
+- `depth` &mdash; an integer value of the depth, which is the current generation number. The initial value is 0. Use it with the `revert(depth)` method described below.
+- `options` &mdash; a plain object holding the behavioural flags read by `unify()` (`openObjects`, `openArrays`, `openMaps`, `openSets`, `circular`, `loose`, `ignoreFunctions`, `signedZero`, `symbols`). Initially empty. `unify()` merges any options it receives into this bag, so chaining `unify(a, b, env, opts)` calls accumulates flags.
 
-Usually `variables` and `values` are not accessed directly. `depth` can be used with the `revert(depth)` method described below.
+Internal storage (`variables`, `values` &mdash; or whatever an alternative implementation chooses) is not part of the public surface. Use the methods below to inspect bindings.
 
 The class defines the following methods:
 
