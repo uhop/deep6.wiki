@@ -56,15 +56,33 @@ import type {EnvLike} from 'deep6/env.js';
 class MyEnv implements EnvLike {
   depth = 0;
   options = {};
-  push() { /* ... */ }
-  pop() { /* ... */ }
-  revert(depth: number) { /* ... */ }
-  bindVar(n1: string | symbol, n2: string | symbol) { /* ... */ }
-  bindVal(name: string | symbol, val: unknown) { /* ... */ }
-  isBound(name: string | symbol) { /* ... */ return false; }
-  isAlias(n1: string | symbol, n2: string | symbol) { /* ... */ return false; }
-  get(name: string | symbol) { /* ... */ return undefined; }
-  getAllValues() { return []; }
+  push() {
+    /* ... */
+  }
+  pop() {
+    /* ... */
+  }
+  revert(depth: number) {
+    /* ... */
+  }
+  bindVar(n1: string | symbol, n2: string | symbol) {
+    /* ... */
+  }
+  bindVal(name: string | symbol, val: unknown) {
+    /* ... */
+  }
+  isBound(name: string | symbol) {
+    /* ... */ return false;
+  }
+  isAlias(n1: string | symbol, n2: string | symbol) {
+    /* ... */ return false;
+  }
+  get(name: string | symbol) {
+    /* ... */ return undefined;
+  }
+  getAllValues() {
+    return [];
+  }
 }
 ```
 

@@ -1,3 +1,15 @@
+# Dashboard
+
+[![Node.js CI][node-ci-img]][node-ci-url]
+[![NPM version][npm-img]][npm-url]
+
+[npm-img]: https://img.shields.io/npm/v/deep6.svg
+[npm-url]: https://npmjs.org/package/deep6
+[node-ci-img]: https://github.com/uhop/deep6/actions/workflows/tests.yml/badge.svg
+[node-ci-url]: https://github.com/uhop/deep6/actions/workflows/tests.yml
+
+# About
+
 `deep6` is a no-dependency ES6 mini-library:
 
 - Advanced deep equivalency for JavaScript structures.
@@ -58,8 +70,8 @@ Advanced functionality:
 
 It is the next generation of [heya-unify](https://www.npmjs.com/package/heya-unify), which basic concepts were explained and demonstrated in the following blog posts:
 
-- [Unification for JS](https://www.lazutkin.com/blog/2014/05/18/unification-for-js/).
-- [When to unify in JS](https://www.lazutkin.com/blog/2014/06/05/when-to-unify-in-js/).
-- [heya-unify: custom unification](https://www.lazutkin.com/blog/2014/06/10/heya-unify-custom-unification/).
-- [heya-unify: incomplete objects](https://www.lazutkin.com/blog/2014/06/18/heya-unify-incomplete-objects/).
-- [heya-unify: back to JS](https://www.lazutkin.com/blog/2014/07/11/heya-unify-back-to-js/).
+- [Unification for JS](https://www.lazutkin.com/blog/2014-05-18-unification-for-js).
+- [When to unify in JS](https://www.lazutkin.com/blog/2014-06-05-when-to-unify-in-js).
+- [heya-unify: custom unification](https://www.lazutkin.com/blog/2014-06-10-heya-unify-custom-unification).
+- [heya-unify: incomplete objects](https://www.lazutkin.com/blog/2014-06-18-heya-unify-incomplete-objects).
+- [heya-unify: back to JS](https://www.lazutkin.com/blog/2014-07-11-heya-unify-back-to-js).

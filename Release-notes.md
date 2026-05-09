@@ -1,6 +1,108 @@
 Long-form release notes for deep6. The README carries cliff-notes (one or two
 lines per release); this page is the canonical history.
 
+## 1.3.0 — 2026-05-08
+
+A multi-implementation pass on the unification environment. The on-disk
+public surface is additive (one new class, one new TS interface, one
+options-bag field), and one undocumented direct-mutation pattern
+(`env.openObjects = true`) has become a silent no-op. None of the
+documented APIs (`equal`, `match`, `clone`, `unify(a, b, options)`) change
+behaviour.
+
+**`EnvMap` — `Map`-stack sibling of `Env`.** New class in
+`src/env-map.js`. Implements the same method API as `Env`
+(`push`/`pop`/`revert`/`bindVar`/`bindVal`/`isBound`/`isAlias`/`get`/
+`getAllValues` plus public `depth` and `options`). Uses two parallel
+`Map`-stacks (one entry per generation depth, lazily allocated) so
+identity-hashed lookup avoids the dict-mode deopt that `Env`'s parallel
+`Object.create()` chains pay once enough symbol-named bindings
+accumulate. On the synthetic
+`bench/bench-env-aggregate.js` workloads — designed to mirror the
+solver-style usage that yopl drives — `EnvMap` measures 4.7–8.3× faster
+than the proto-chain `Env`: `map_shallow` 6.51×, `map_deep` 5.86×,
+`map_bindheavy` 5.05×, `map_bindandget` 4.69×, `map_alias` 8.3×.
+`Env` remains the default created by `unify()` when no env is passed
+(no end-to-end speedup confirmation yet for the average consumer); pass
+`new EnvMap()` as the third argument to `unify()` to opt in. Backed by
+60 new parity tests in `tests/test-env-map.js` mirroring the existing
+`test-env.js` shape, plus four `unify()`-with-`EnvMap` integration
+tests.
+
+**`EnvLike` — named method contract.** TS-only `interface EnvLike` in
+`src/env-shared.d.ts`. Both `Env` and `EnvMap` now declare
+`implements EnvLike`. Promotes the previously-accidental structural
+compatibility between the two implementations to a checked nominal
+contract. Re-exported from both `env.d.ts` and `env-map.d.ts` for
+discoverability. The runtime change in `src/unify.js` widens the
+"third argument is an env" check from `instanceof Env` to a duck-type
+predicate `typeof e.isBound == 'function'`, so `EnvMap` and any
+user-defined `EnvLike` implementation work transparently — and
+`unify.js` doesn't have to import `EnvMap` to know about it. The
+custom-impl skeleton is documented in the new `wiki/env-EnvLike.md`.
+
+**`env.options` bag.** Behavioural flags (`openObjects`,
+`openArrays`, `openMaps`, `openSets`, `circular`, `symbols`,
+`signedZero`, `loose`, `ignoreFunctions`) now live on `env.options`
+rather than directly on the `Env` instance. The `Env` constructor
+initializes `this.options = {}`; `unify(a, b, env, options)` does
+`env.options = options ? {...env.options, ...options} : env.options`,
+so the existing chaining behaviour (options accumulated across calls
+with the same env) is preserved. All eleven internal reads in
+`unify.js` plus three `this.e.symbols` reads in `Command` callbacks
+were rewritten to `env.options.<flag>`. Avoids the hidden-class
+churn of `Object.assign(env, options)` writing arbitrary fields onto
+the env instance and gives custom unifiers a single, well-defined
+place to read flags. **Silent break for direct-flag mutators** — the
+`env.openObjects = true` pattern (never documented; used internally
+only by `yopl`) is now a no-op. Coordinate with any consumer that
+mutated env fields directly: flip to
+`env.options.openObjects = true`. `yopl` is the only known
+consumer; its update lands in lockstep with this release.
+
+**`src/env.js` split into `env-shared.js` + `env.js`.** Pure file
+reorganization, no behaviour change. `src/env-shared.{js,d.ts}` (new)
+holds the implementation-agnostic primitives — `Unifier`, `isUnifier`,
+`Variable`, `isVariable`, `variable`, `_`, `any`, `keyDepth`,
+`collectSymbols`, `ensure`. `src/env.{js,d.ts}` keeps the proto-chain
+`Env` class plus re-exports the full shared set, so existing
+`import {Variable, Unifier, _, any} from 'deep6/env.js'` continues
+working unchanged. `Variable.{isBound,isAlias,get,unify}` and
+`replaceVars.js` were refactored along the way to route through the
+`Env` method API (`env.isBound`, `env.get`, `env.isAlias`) rather than
+poke at private `env.values` / `env.variables` directly. Microbench
+cost across five `Variable.unify` paths: 2–9.3% (within JIT noise band;
+the 9.3% peak is the bound-var path with two `env.get` calls).
+Acceptable trade for sealing the leak that was the prerequisite for
+adding `EnvMap`.
+
+**`Env` perf optimizations.** Three layered changes to `src/env.js` —
+`ensure()` fastpath through the symbol-keyed proto-chain (Idea #1+#2+
+#3) — measured 37–47% improvement on the targeted
+`bench/bench-ensure.js` synthetic workloads (shallow/deep/bindheavy).
+The `bench/bench-env-aggregate.js` yopl-shape workload sees a smaller
+gain because the dominant cost there is V8-internal map mode tracking,
+not the JS-side hot path. A speculative rewrite of `collectSymbols`
+into a generator with a `Set` was reverted after benchmarking showed
+12–22% regression vs. the original `Array.from + .forEach` form.
+
+**Documentation refresh.** Wiki: five pages updated (`Home.md`,
+`env.md`, `env-Env.md`, `env-Variable.md`) plus two new pages
+(`env-EnvMap.md`, `env-EnvLike.md`). The wiki submodule advances
+`742c895 → 8f861f6 → <new>` over the migration plus this release.
+AI docs: `AGENTS.md`, `ARCHITECTURE.md`, `CODEBASE.md`, `llms.txt`,
+`llms-full.txt` all reflect the new module layout, the
+`Env`/`EnvMap`/`EnvLike` trio, and the `env.options` bag. The
+`.windsurfrules` / `.cursorrules` / `.clinerules` mirror files were
+re-synced from the canonical `AGENTS.md` (had drifted from a 65-line
+snapshot to the current 256 lines).
+
+**Tests.** 60 new `EnvMap` parity tests in `tests/test-env-map.js`
+bring the suite to 675 across Node, Bun, and Deno. The added benches
+(`bench/bench-env-aggregate.js`, `bench/bench-yopl-namekind.js`,
+`bench/bench-variable-unify.js`) ship in the repo but are not in
+the npm tarball.
+
 ## 1.2.2 — 2026-05-07
 
 A bugfix release. Every behavioral change brings the implementation in line
