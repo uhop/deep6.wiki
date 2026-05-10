@@ -1,6 +1,26 @@
 Long-form release notes for deep6. The README carries cliff-notes (one or two
 lines per release); this page is the canonical history.
 
+## 1.3.1 — 2026-05-09
+
+Bug fix for an `EnvMap`-with-traversal regression that shipped in 1.3.0.
+
+**`EnvMap` now works with `assemble()`, `clone()`, and `deref()`.** The
+three traverse helpers narrowed their `env` argument with
+`env instanceof Env`, silently treating any non-`Env` `EnvLike`
+(notably `EnvMap`) as the `options` argument and dropping it on the
+floor. Surface symptom: `assemble(X, envMap)` returned the unbound
+`Variable` instead of its bound value, even when
+`X.isBound(envMap) === true`. Bindings produced by `unify(a, b, new
+EnvMap())` could not be extracted via the traverse layer. Replaced
+the `instanceof Env` check at all three sites with the same
+`isEnvLike` duck-type predicate `unify()` already uses
+(`typeof e.isBound == 'function'`); `Env`, `EnvMap`, and any
+user-defined `EnvLike` implementation now flow through transparently.
+The options-bag dispatch (`assemble(source, {circular: true})`) is
+unchanged. Microbench layer (`unify` → `env.get`) was unaffected;
+only the result-extraction path was broken.
+
 ## 1.3.0 — 2026-05-08
 
 A multi-implementation pass on the unification environment. The on-disk
