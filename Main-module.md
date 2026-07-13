@@ -1,7 +1,7 @@
 The main module exposes commonly used objects defined in other modules. It is available like that:
 
 ```js
-import equal, {clone} from 'deep6';
+import {equal, clone} from 'deep6';
 ```
 
 the following exports:

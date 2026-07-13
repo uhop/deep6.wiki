@@ -1,0 +1,1570 @@
+{
+  "v": 1,
+  "site": {
+    "name": "deep6 wiki",
+    "urlTemplate": "https://github.com/uhop/deep6/wiki/{page}",
+    "fragments": true
+  },
+  "docs": [
+    {
+      "id": 0,
+      "page": "Home",
+      "title": "deep6",
+      "heading": "deep6",
+      "anchor": "deep6",
+      "text": "[![Node.js CI][node-ci-img]][node-ci-url] [![NPM version][npm-img]][npm-url] [npm-img]: https://img.shields.io/npm/v/deep6.svg [npm-url]: https://npmjs.org/package/deep6 [node-ci-img]: https://github.com/uhop/deep6/actions/workflows/tests.yml/badge.svg [node-ci-url]: https://github.com/uhop/deep6/actions/workflows/tests.yml"
+    },
+    {
+      "id": 1,
+      "page": "Home",
+      "title": "deep6",
+      "heading": "About",
+      "anchor": "about",
+      "text": "deep6 is a no-dependency ES6 mini-library: Advanced deep equivalency for JavaScript structures. Extensible to accommodate custom objects. Traversing objects. Extensible deep cloning. Written in ES6: Use it in Node or browsers without transpiling. Natively supports Map, Set, typed arrays. Natively supports symbols and property descriptors. Presented as ES6 modules. Efficient non-recursive algorithms. 550 tests to ensure correctness. Support for circular dependencies. Support for \"loose\" comparisons. Unification. Identifying and capturing object fragments."
+    },
+    {
+      "id": 2,
+      "page": "Home",
+      "title": "deep6",
+      "heading": "Search",
+      "anchor": "search",
+      "text": "🔍 Search this wiki — ranked, deep-linked search via wiki-search; install the bookmarklet to search in place. Fallback: GitHub wiki search."
+    },
+    {
+      "id": 3,
+      "page": "Home",
+      "title": "deep6",
+      "heading": "Documentation",
+      "anchor": "documentation",
+      "text": "Most popular functions available from the main module as named properties: [equal(a, b [, options])]( ) — deep equality. Also this function is the default export of the module. [match(a, b [, options])]( ) (or isShape()>)) — object pattern matching. any (or \\) — special object that matches anything. [clone(a [, options])]( ) — deep cloning. Advanced functionality: env — environments and variables: EnvLike — the method contract every environment implementation satisfies. Env — the default proto-chain implementation. EnvMap — the Map-stack sibling implementation; faster on accumulating-symbol workloads. Unifier — an interface for custom unifiers. - isUnifier(x)>) — returns a truthy value for objects based on Unifier. Variable — a class to create variable objects that can be used with any EnvLike environment. - isVariable(x)>) — returns a truthy value for objects based on Variable. - [variable([name])]( ) — creates a variable object. any (or \\) — special object that matches anything. [unify(a, b [, env] [, options])]( ) — generalized unification of objects; the unify module page lists everything it re-exports. Wrapping — the concept behind open/soft matching. open(o)>) / soft(o)>) — wrap objects for open/soft matching. isOpen(x)>), isSoft(x)>), isWrapped(x)>) — wrapper predicates. Traverse objects (in traverse/): [walk(o [, options])]( ) — visit all primitives of an object. [clone(source [, env] [, options])]( ) — deep cloning with full control (underlying implementation). [assemble(o [, env] [, options])]( ) — assemble an object resolving variables. [deref(o [, env] [, options])]( ) — dereference variables in an object in place. [preprocess(o [, options])]( ) — mark up objects for custom unification. Useful unifiers (in unifiers/): matchCondition(fn)>) — match if a counterpart satisfies a given function. matchInstanceOf(types)>) — match if a counterpart is of certain instances. [matchString(regexp [, matches] [, props])]( ) — match if a counterpart satisfies a regular expression. matchTypeOf(types)>) — match if a counterpart is of certain type names. ref(variable, value)>) — binds a variable to a value and continue comparing this values against the other object. Utilities (in utils/): replaceVars(env)>) — creates a template literal function that resolves variables."
+    },
+    {
+      "id": 4,
+      "page": "Home",
+      "title": "deep6",
+      "heading": "Background",
+      "anchor": "background",
+      "text": "It is the next generation of heya-unify, which basic concepts were explained and demonstrated in the following blog posts: Unification for JS. When to unify in JS. heya-unify: custom unification. heya-unify: incomplete objects. heya-unify: back to JS."
+    },
+    {
+      "id": 5,
+      "page": "Main-module",
+      "title": "Main module",
+      "heading": "Main module",
+      "anchor": "",
+      "text": "The main module exposes commonly used objects defined in other modules. It is available like that: import {equal, clone} from 'deep6'; the following exports: [equal(a, b [, options])]( ) — deep equality. [match(a, b [, options])]( ) (or isShape()>)) — object pattern matching. any (or ) — special object that matches anything. [clone(a [, options])]( ) — deep cloning. The default export of the module is equal()>)."
+    },
+    {
+      "id": 6,
+      "page": "Release-notes",
+      "title": "Release notes",
+      "heading": "Release notes",
+      "anchor": "",
+      "text": "Long-form release notes for deep6. The README carries cliff-notes (one or two lines per release); this page is the canonical history."
+    },
+    {
+      "id": 7,
+      "page": "Release-notes",
+      "title": "Release notes",
+      "heading": "1.3.1 — 2026-05-09",
+      "anchor": "131--2026-05-09",
+      "text": "Bug fix for an EnvMap-with-traversal regression that shipped in 1.3.0. EnvMap now works with assemble(), clone(), and deref(). The three traverse helpers narrowed their env argument with env instanceof Env, silently treating any non-Env EnvLike (notably EnvMap) as the options argument and dropping it on the floor. Surface symptom: assemble(X, envMap) returned the unbound Variable instead of its bound value, even when X.isBound(envMap) === true. Bindings produced by unify(a, b, new EnvMap()) could not be extracted via the traverse layer. Replaced the instanceof Env check at all three sites with the same isEnvLike duck-type predicate unify() already uses (typeof e.isBound == 'function'); Env, EnvMap, and any user-defined EnvLike implementation now flow through transparently. The options-bag dispatch (assemble(source, {circular: true})) is unchanged. Microbench layer (unify → env.get) was unaffected; only the result-extraction path was broken."
+    },
+    {
+      "id": 8,
+      "page": "Release-notes",
+      "title": "Release notes",
+      "heading": "1.3.0 — 2026-05-08",
+      "anchor": "130--2026-05-08",
+      "text": "A multi-implementation pass on the unification environment. The on-disk public surface is additive (one new class, one new TS interface, one options-bag field), and one undocumented direct-mutation pattern (env.openObjects = true) has become a silent no-op. None of the documented APIs (equal, match, clone, unify(a, b, options)) change behaviour. EnvMap — Map-stack sibling of Env. New class in src/env-map.js. Implements the same method API as Env (push/pop/revert/bindVar/bindVal/isBound/isAlias/get/ getAllValues plus public depth and options). Uses two parallel Map-stacks (one entry per generation depth, lazily allocated) so identity-hashed lookup avoids the dict-mode deopt that Env's parallel Object.create() chains pay once enough symbol-named bindings accumulate. On the synthetic bench/bench-env-aggregate.js workloads — designed to mirror the solver-style usage that yopl drives — EnvMap measures 4.7–8.3× faster than the proto-chain Env: mapshallow 6.51×, mapdeep 5.86×, mapbindheavy 5.05×, mapbindandget 4.69×, mapalias 8.3×. Env remains the default created by unify() when no env is passed (no end-to-end speedup confirmation yet for the average consumer); pass new EnvMap() as the third argument to unify() to opt in. Backed by 60 new parity tests in tests/test-env-map.js mirroring the existing test-env.js shape, plus four unify()-with-EnvMap integration tests. EnvLike — named method contract. TS-only interface EnvLike in src/env-shared.d.ts. Both Env and EnvMap now declare implements EnvLike. Promotes the previously-accidental structural compatibility between the two implementations to a checked nominal contract. Re-exported from both env.d.ts and env-map.d.ts for discoverability. The runtime change in src/unify.js widens the \"third argument is an env\" check from instanceof Env to a duck-type predicate typeof e.isBound == 'function', so EnvMap and any user-defined EnvLike implementation work transparently — and unify.js doesn't have to import EnvMap to know about it. The custom-impl skeleton is documented in the new wiki/env-EnvLike.md. env.options bag. Behavioural flags (openObjects, openArrays, openMaps, openSets, circular, symbols, signedZero, loose, ignoreFunctions) now live on env.options rather than directly on the Env instance. The Env constructor initializes this.options = {}; unify(a, b, env, options) does env.options = options ? {...env.options, ...options} : env.options, so the existing chaining behaviour (options accumulated across calls with the same env) is preserved. All eleven internal reads in unify.js plus three this.e.symbols reads in Command callbacks were rewritten to env.options. . Avoids the hidden-class churn of Object.assign(env, options) writing arbitrary fields onto the env instance and gives custom unifiers a single, well-defined place to read flags. Silent break for direct-flag mutators — the env.openObjects = true pattern (never documented; used internally only by yopl) is now a no-op. Coordinate with any consumer that mutated env fields directly: flip to env.options.openObjects = true. yopl is the only known consumer; its update lands in lockstep with this release. src/env.js split into env-shared.js + env.js. Pure file reorganization, no behaviour change. src/env-shared.{js,d.ts} (new) holds the implementation-agnostic primitives — Unifier, isUnifier, Variable, isVariable, variable, , any, keyDepth, collectSymbols, ensure. src/env.{js,d.ts} keeps the proto-chain Env class plus re-exports the full shared set, so existing import {Variable, Unifier, , any} from 'deep6/env.js' continues working unchanged. Variable.{isBound,isAlias,get,unify} and replaceVars.js were refactored along the way to route through the Env method API (env.isBound, env.get, env.isAlias) rather than poke at private env.values / env.variables directly. Microbench cost across five Variable.unify paths: 2–9.3% (within JIT noise band; the 9.3% peak is the bound-var path with two env.get calls). Acceptable trade for sealing the leak that was the prerequisite for adding EnvMap. Env perf optimizations. Three layered changes to src/env.js — ensure() fastpath through the symbol-keyed proto-chain (Idea #1+#2+ #3) — measured 37–47% improvement on the targeted bench/bench-ensure.js synthetic workloads (shallow/deep/bindheavy). The bench/bench-env-aggregate.js yopl-shape workload sees a smaller gain because the dominant cost there is V8-internal map mode tracking, not the JS-side hot path. A speculative rewrite of collectSymbols into a generator with a Set was reverted after benchmarking showed 12–22% regression vs. the original Array.from + .forEach form. Documentation refresh. Wiki: five pages updated (Home.md, env.md, env-Env.md, env-Variable.md) plus two new pages (env-EnvMap.md, env-EnvLike.md). The wiki submodule advances 742c895 → 8f861f6 → over the migration plus this release. AI docs: AGENTS.md, ARCHITECTURE.md, CODEBASE.md, llms.txt, llms-full.txt all reflect the new module layout, the Env/EnvMap/EnvLike trio, and the env.options bag. The .windsurfrules / .cursorrules / .clinerules mirror files were re-synced from the canonical AGENTS.md (had drifted from a 65-line snapshot to the current 256 lines). Tests. 60 new EnvMap parity tests in tests/test-env-map.js bring the suite to 675 across Node, Bun, and Deno. The added benches (bench/bench-env-aggregate.js, bench/bench-yopl-namekind.js, bench/bench-variable-unify.js) ship in the repo but are not in the npm tarball."
+    },
+    {
+      "id": 9,
+      "page": "Release-notes",
+      "title": "Release notes",
+      "heading": "1.2.2 — 2026-05-07",
+      "anchor": "122--2026-05-07",
+      "text": "A bugfix release. Every behavioral change brings the implementation in line with what the docs already promised — there are no new features. Cycle-detection corner cases under circular: true (the default for equal() and match()). unify() and walk() were over-eagerly seen- tracking values that don't recurse into children — atomic registered types (Date, RegExp, URL, typed arrays, Promise) and custom Unifier instances. The same instance reused at multiple positions on one side hit the seen-set on the second visit and was wrongly rejected. Examples now fixed: equal({a: d, b: d}, {a: new Date(t), b: new Date(t)}) returned false, now true; match(['1', '2'], [m, m]) where m is a reused matchString returned false, now true. Cycle tracking now applies only to types whose handlers actually recurse via children (plain objects, arrays, Map, and the Wrap instances produced by open() / soft()). Genuine cycles through plain objects, arrays, and Maps still detect correctly. Array-vs-object collision in equal(). The fast path that skips the type registry for plain prototypes fell through to unifyObjects without checking that both sides were the same kind, so equal([1, 2, 3], {0: 1, 1: 2, 2: 3}) and equal([], {}) returned true. Both now correctly return false. Wrap.unify fall-through type-parity. The outer parity check covered arrays only; Map/Set were checked per-branch but the plain-object fall-through had no parity check at all. Empty pattern wrapped via open({}) would trivially match any object whose own enumerable keys are empty — Date, RegExp, Promise, URL, ArrayBuffer, DataView. Now the outer check enforces array/Map/Set parity, and the fall-through gates on prototype kind (both plain or both same non-plain prototype), preserving typed-array prefix-match via open(). clone() and assemble() / deref() with unbound variables and no env. Calling clone({a: variable('x')}) without an env crashed in processVariable dereferencing null.values. The variable is now passed through unchanged when no env is supplied. match() opens arrays by default. defaultMatchOptions was missing openArrays: true despite documenting openObjects / openMaps / openSets defaults symmetrically. match([1, 2, 3], [1, 2]) now returns true (was false), matching the symmetric \"open all containers\" semantic the wiki promised. Ref is now a named export of deep6/unifiers/ref.js. The Ref class was always documented in the wiki and accessible via ref.Ref, but the runtime didn't expose it as a named export. import {Ref} from 'deep6/unifiers/ref.js' now works. Strict boolean returns from matchString.unify(...) and matchInstanceOf.unify(...). These methods were declared boolean in their .d.ts sidecars but the JS implementations returned the raw RegExp.exec result (a RegExpExecArray | null) or the result of a short-circuited boolean expression on falsy val (could be 0, '', null). Returns are now coerced to strict boolean so the .d.ts contract is honest — no behavioral change for truthy/falsy callers. TypeScript typing fixes. Phantom registry / filters top-level exports in unify.d.ts (they were always unify.registry / unify.filters attached to the function, never named exports) moved to the function intersection. assemble() and deref() are now generic in the source type — (source: T, …) => T — preserving structural type for callers. open() and soft() return a phantom-branded Wrapped so the type system distinguishes wrapped values from the original (preventing the silent-no-op trap of equal(a, open(a))). Unifier.unify is widened from boolean to unknown (the dispatcher uses a truthy check, not strict equality), with built-in subclasses narrowing back to boolean. Engine, CI, and tooling. engines.node: \">=22\" declared (Node 20 EOL'd 2026-04-30). CI matrix bumped to [22, 24, 26]. Wiki submodule URL switched from SSH to HTTPS. Each src//.js now carries a // @ts-self-types=\"./ .d.ts\" directive on line 1 so IDE/LSP hover defers to the .d.ts sidecar. .github/dependabot.yml upgraded to the fleet-canonical form (grouped per ecosystem, versioning-strategy: 'increase-if-necessary' on npm). Tests. tests/test-edge-cases.js added — 38 regression tests covering each fix above. Total now 611 tests across all runtimes (Node, Bun, Deno). Internal docs. dev-docs/env-design-alternatives.md added — a critique of the prototypal-inheritance generational design in src/env.js with two alternative sketches (rollback DSU + journaled flat Maps; linked-list frames with per-frame Map) and a tradeoff table. Recommendation is do not refactor without a measured workload reason; the existing design trades V8 hidden-class friendliness for O(1) push and trivial revert."
+    },
+    {
+      "id": 10,
+      "page": "Release-notes",
+      "title": "Release notes",
+      "heading": "Earlier releases",
+      "anchor": "earlier-releases",
+      "text": "Reproduced as-is from the README cliff-notes — no detail beyond what shipped originally. 1.2.1 — AI-friendliness: added shippable use-deep6 skill, bugs / homepage / llms / llmsFull fields in package.json, ship AGENTS.md and ARCHITECTURE.md to npm. 1.2.0 — added URL support, bug fixes (RegExp flag comparison, Map assembly / deref, env.ensure()), performance optimizations, improved TypeScript typings, expanded tests (573). 1.1.4 — updated dev deps. 1.1.3 — updated dev deps. 1.1.2 — updated dev deps. 1.1.1 — reformulated any as a well-known symbol. 1.1.0 — separated from yopl, extensive refactoring. 1.0.1 — added the exports statement. 1.0.0 — the first 1.0 release."
+    },
+    {
+      "id": 11,
+      "page": "Wrapping",
+      "title": "Why",
+      "heading": "Why",
+      "anchor": "",
+      "text": "This document describes a concept of wrapping values for unify()>)."
+    },
+    {
+      "id": 12,
+      "page": "Wrapping",
+      "title": "Why",
+      "heading": "Why",
+      "anchor": "why",
+      "text": "In classic logical languages, the most used data structure is a singly linked list. It is usually processed using some recursive algorithm and deconstructed as a head and a tail. It is a very efficient data structure because splitting it does not require creating new objects. The most used data structures in JavaScript are an object (works as a dictionary with hashed keys) or an array. Selecting a subobject (e.g., a tail) involves creating a new object with complexity O(N), where N is the size of the subobject. We cannot force a user to abandon efficient built-in objects using something like a singly linked list instead of arrays, or some more elaborate structure to represent dictionaries. In any case, we are not creating a new programming environment. The unification library should interface easily with existing code."
+    },
+    {
+      "id": 13,
+      "page": "Wrapping",
+      "title": "Why",
+      "heading": "Equality",
+      "anchor": "equality",
+      "text": "While primitive values are easy to compare, more high-level objects (e.g., containers) should be checked for their structure and included items should be compared as well."
+    },
+    {
+      "id": 14,
+      "page": "Wrapping",
+      "title": "Why",
+      "heading": "Exact objects",
+      "anchor": "exact-objects",
+      "text": "Several unification modes were considered. The simplest one is \"exact\". This mode checks that objects are structurally the same and have the same items. Example: import unify from 'deep6/unify.js'; !!unify({a: 1}, {a: 1}); // true !!unify({a: 1}, {a: 0}); // false !!unify({a: 1}, {b: 1}); // false !!unify({a: 1}, {a: 1, b: 1}); // false !!unify([1], [1]); // true !!unify([1], [0]); // false !!unify([1], [1, 2]); // false"
+    },
+    {
+      "id": 15,
+      "page": "Wrapping",
+      "title": "Why",
+      "heading": "Open objects",
+      "anchor": "open-objects",
+      "text": "In many cases, we want to check only certain properties. A use case: we got an object from a server, which includes some technical information and some properties, which are irrelevant in our context. For this use case, a new comparison mode was introduced: \"open\". In this mode, only common properties are compared. All other properties are effectively ignored and considered to be automatically unified. Example: import {unify, open} from 'deep6/unify.js'; !!unify({a: 1, b: 1}, {a: 1}); // false !!unify({a: 1, b: 1}, open({a: 1})); // true !!unify(open({a: 1}), {a: 1, b: 1}); // true !!unify(open({a: 1, b: 2}), open({a: 1, c: 3})); // true !!unify(open({a: 1, b: 2}), open({a: 3, c: 1})); // false !!unify([1, 2], [1]); // false !!unify([1, 2], open([1])); // true"
+    },
+    {
+      "id": 16,
+      "page": "Wrapping",
+      "title": "Why",
+      "heading": "Soft objects",
+      "anchor": "soft-objects",
+      "text": "In some cases, we don't want to mess with properties we are not interested in, but we want to collect missing properties if our common properties are unified. It can be done with a new comparison mode: \"soft\". In this mode, all common properties are compared, and all other properties are added to a \"soft\" object: import {unify, soft} from 'deep6/unify.js'; const x = {a: 1}; !!unify({a: 1, b: 1}, x); // false !!unify({a: 1, b: 1}, soft(x)); // true !!unify({a: 1, b: 1}, x); // true const a = [1]; !!unify([1, 2], a); // false !!unify([1, 2], soft(a)); // true !!unify([1, 2], a); // true"
+    },
+    {
+      "id": 17,
+      "page": "Wrapping",
+      "title": "Why",
+      "heading": "How modes are compared",
+      "anchor": "how-modes-are-compared",
+      "text": "As you can see, while comparing in the \"soft\" mode, objects marked as soft can be modified. Other modes (\"exact\" and \"open\") do not modify their objects. It doesn't make sense to mark primitives. Modes are used with regular objects, arrays, Set and Map objects. Marking something as \"open\" or \"soft\" acts only at the top level and does not propagate down to children. Children should be marked explicitly. Example: !!unify([{a: 1, b: 2}, {c: 3}], [{a: 1}]); // false !!unify([{a: 1, b: 2}, {c: 3}], open([{a: 1}])); // false !!unify([{a: 1, b: 2}, {c: 3}], open([open({a: 1})])); // true In order to automate marking an object recursively, there is a utility for that: preprocess()>)."
+    },
+    {
+      "id": 18,
+      "page": "Wrapping",
+      "title": "Why",
+      "heading": "Design decisions",
+      "anchor": "design-decisions",
+      "text": "Internally unify()>) uses an object of class Wrap to indicate that an object needs a special treatment. Unwrapped objects are treated as exact. Wrap is not exposed directly. It is based on Unifier and has the following properties: type — a string, which can be either \"open\" or \"soft\". object — an arbitrary object, which is now wrapped. Such objects can be created by factory functions exposed by unify module: open(x) — creates a wrapper for an object x with type equals \"open\". soft(x) — creates a wrapper for an object x with type equals \"soft\". The same module exposes test functions: isWrapped()>), isOpen()>), isSoft()>)."
+    },
+    {
+      "id": 19,
+      "page": "Wrapping",
+      "title": "Why",
+      "heading": "Custom unifiers",
+      "anchor": "custom-unifiers",
+      "text": "The wrapping mechanism described above is not extensible. To change how your own objects are unified, write a custom unifier (see Unifier) or extend unify.registry/unify.filters (see unify()>))."
+    },
+    {
+      "id": 20,
+      "page": "any",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "any is a special object, which matches any possible value. The same object is exported under a different alias: (underscore). See: \\. It is defined in env and exposed in the main module and unify as a convenience."
+    },
+    {
+      "id": 21,
+      "page": "any",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "import {any, match} from 'deep6'; match([1, 2, 3], [1, any, 3]); // true match({a: 1, b: 2}, {a: any}); // true match({a: 1, b: 2}, {b: any}); // true match({a: 1, b: 2}, {c: any}); // false const group = new Map(); group.set('bob', 'cool').set('mike', 'cool').set('ben', 'smart'); const pattern = new Map([ ['mike', any], ['bob', 'cool'] ]); // do we have a mike and the cool bob in the group? match(group, pattern); // true"
+    },
+    {
+      "id": 22,
+      "page": "any",
+      "title": "Introduction",
+      "heading": "Notes",
+      "anchor": "notes",
+      "text": "The current implementation: const = Symbol.for('deep6.any'), any = ;"
+    },
+    {
+      "id": 23,
+      "page": "clone()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "This function creates a clone/copy of a JavaScript object. It can handle objects with circular dependencies."
+    },
+    {
+      "id": 24,
+      "page": "clone()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "import {clone, equal} from 'deep6'; const a = {a: 1}, b = clone(a); equal(a, b); // true Object.keys(a).length === Object.keys(b).length; // true a.a === b.a; // true b.a === 1; // true a !== b; // true"
+    },
+    {
+      "id": 25,
+      "page": "clone()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 26,
+      "page": "clone()",
+      "title": "Introduction",
+      "heading": "clone(a [, options])",
+      "anchor": "clonea--options",
+      "text": "Arguments: a — a required argument. It can be anything. options — an optional object. The following optional properties are recognized: circular — a boolean flag. When true, special algorithms are used to detect internal loops in a. - It is totally safe to turn it on for all objects, but checks will require more memory and more CPU. In some cases, for performance reasons, you may want to turn it off. symbols — a boolean flag. When true, symbol properties are cloned as well. - Normally symbol properties are hidden from enumerating using classical means. allProps — a boolean flag. When true, non-enumerable properties are cloned as well. Any other properties documented in Traverse: clone()>). The default: {circular: true}. The function returns a cloned copy of a."
+    },
+    {
+      "id": 27,
+      "page": "clone()",
+      "title": "Introduction",
+      "heading": "Notes",
+      "anchor": "notes",
+      "text": "Implemented using Traverse: clone()>): import originalClone from 'deep6/traverse/clone.js'; const defaultOptions = {circular: true}; const clone = (a, options = defaultOptions) => originalClone(a, null, options);"
+    },
+    {
+      "id": 28,
+      "page": "env-Env",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "This class is used to create environment objects. An environment allows binding variables to values or other variables, check if a variable is bound (only unbound variables can be bound), and rollback bindings in a generational fashion. This functionality is very important for a solver. Env is the proto-chain reference implementation of the EnvLike contract. EnvMap is a sibling Map-stack implementation; both are interchangeable and selectable per unify() call. It is defined in env and can be accessed like that: import {Env} from 'deep6/env.js';"
+    },
+    {
+      "id": 29,
+      "page": "env-Env",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "const env = new Env(); env.isBound('a'); // false env.isBound('b'); // false env.isBound('c'); // false // push a generation frame env.push(); env.bindVal('a', 1); env.isBound('a'); // true env.isBound('b'); // false env.isBound('c'); // false env.get('a'); // 1 // push a generation frame env.push(); env.isBound('a'); // true env.isBound('b'); // false env.isBound('c'); // false env.bindVar('c', 'b'); env.isBound('a'); // true env.isBound('b'); // false env.isBound('c'); // false env.isAlias('a', 'b'); // false env.isAlias('b', 'c'); // true env.isAlias('c', 'a'); // false env.bindVal('b', 2); env.isBound('a'); // true env.isBound('b'); // true env.isBound('c'); // true env.get('a'); // 1 env.get('b'); // 2 env.get('c'); // 2 // drop a generation frame env.pop(); env.isBound('a'); // true env.isBound('b'); // false env.isBound('c'); // false"
+    },
+    {
+      "id": 30,
+      "page": "env-Env",
+      "title": "Introduction",
+      "heading": "Class: Env",
+      "anchor": "class-env",
+      "text": "This class defines objects with the following public properties: depth — an integer value of the depth, which is the current generation number. The initial value is 0. Use it with the revert(depth) method described below. options — a plain object holding the behavioural flags read by unify() (openObjects, openArrays, openMaps, openSets, circular, loose, ignoreFunctions, signedZero, symbols). Initially empty. unify() merges any options it receives into this bag, so chaining unify(a, b, env, opts) calls accumulates flags. Internal storage (variables, values — or whatever an alternative implementation chooses) is not part of the public surface. Use the methods below to inspect bindings. The class defines the following methods:"
+    },
+    {
+      "id": 31,
+      "page": "env-Env",
+      "title": "Introduction",
+      "heading": "constructor()",
+      "anchor": "constructor",
+      "text": "The constructor takes no arguments. It initializes an empty environment object as described above."
+    },
+    {
+      "id": 32,
+      "page": "env-Env",
+      "title": "Introduction",
+      "heading": "push()",
+      "anchor": "push",
+      "text": "The method advances depth by 1 and returns nothing. Computationally it is very cheap (O(1)). Usually, it is used with pop() and revert(depth) described below."
+    },
+    {
+      "id": 33,
+      "page": "env-Env",
+      "title": "Introduction",
+      "heading": "pop()",
+      "anchor": "pop",
+      "text": "The method reduces depth by 1 and returns nothing. While reducing the depth, it will undo all bindings that happened since the previous push(). Computationally it is inexpensive. It will throw an error if depth becomes negative. Example: env.push(); // creates new frame // multiple bindings of variables and values env.pop(); // now we returned to the previous state // and can try other ways to bind variables"
+    },
+    {
+      "id": 34,
+      "page": "env-Env",
+      "title": "Introduction",
+      "heading": "revert(depth)",
+      "anchor": "revertdepth",
+      "text": "The method reverts to the previous depth and returns nothing. While going back to the requested depth, it will undo all bindings that happened since that time. It takes the following arguments: depth — an integer value of the previous depth. It will throw an error if the current depth is lower than the requested depth. Example: const depth = env.depth; // remember the current depth // multiple bindings of variables and values // possibly with pushing to a higher depth env.revert(depth); // now we returned to the previous state // and can try other ways to bind variables"
+    },
+    {
+      "id": 35,
+      "page": "env-Env",
+      "title": "Introduction",
+      "heading": "bindVar(name1, name2)",
+      "anchor": "bindvarname1-name2",
+      "text": "The method declares two variables to be aliases of each other and returns nothing. Binding a value to one variable will automatically bind all its aliases. It takes the following arguments: name1 — a variable name as a string or a symbol. name2 — a variable name as a string or a symbol. Both names and all their existing aliases will be aliased. The procedure is completely symmetric and it doesn't matter in what order they are aliased. No checks are done that variable names are not the same nor aliased already. No checks are done to ensure that they are not bound to different values. Correctness checks should be done externally before calling the method."
+    },
+    {
+      "id": 36,
+      "page": "env-Env",
+      "title": "Introduction",
+      "heading": "bindVal(name, value)",
+      "anchor": "bindvalname-value",
+      "text": "The method binds a variable (and all its aliases created with bindVar()) to a value. It takes the following arguments: name — a variable name as a string or a symbol. value — an arbitrary value. No checks are done that the variable is unbound, or bound to the same value. Correctness checks should be done externally before calling the method."
+    },
+    {
+      "id": 37,
+      "page": "env-Env",
+      "title": "Introduction",
+      "heading": "isBound(name)",
+      "anchor": "isboundname",
+      "text": "The method returns a truthy value if a variable is already bound to a value. Computationally it is very cheap (O(1)). It takes the following arguments: name — a variable name as a string or a symbol. The current implementation: isBound(name) { return name in this.values; }"
+    },
+    {
+      "id": 38,
+      "page": "env-Env",
+      "title": "Introduction",
+      "heading": "isAlias(name1, name2)",
+      "anchor": "isaliasname1-name2",
+      "text": "The method returns a truthy value if variables are already aliased to each other. Computationally it is very cheap (O(1)). It takes the following arguments: name1 — a variable name as a string or a symbol. name2 — a variable name as a string or a symbol. The procedure is completely symmetric and it doesn't matter in what order they are aliased. The current implementation: isAlias(name1, name2) { const u = this.variables[name2]; return u && u[name1] === 1; }"
+    },
+    {
+      "id": 39,
+      "page": "env-Env",
+      "title": "Introduction",
+      "heading": "get(name)",
+      "anchor": "getname",
+      "text": "The method returns a value bound to a variable. Computationally it is very cheap (O(1)). It takes the following arguments: name — a variable name as a string or a symbol. No checks are done that the variable is bound. Correctness checks should be done externally before calling the method. If a variable is not bound in the environment, get() will return undefined. Example: const value = 1; // some arbitrary value env.bindVal('a', value); env.get('a') === value; // true The current implementation: get(name) { return this.values[name]; }"
+    },
+    {
+      "id": 40,
+      "page": "env-Env",
+      "title": "Introduction",
+      "heading": "getAllValues()",
+      "anchor": "getallvalues",
+      "text": "This is a debugging method. It returns an array of objects with the following properties: name — a variable name as a string or a symbol. value — an arbitrary value. Only currently bound variables are listed. All aliases will be included."
+    },
+    {
+      "id": 41,
+      "page": "env-EnvLike",
+      "title": "When to use",
+      "heading": "When to use",
+      "anchor": "",
+      "text": "EnvLike is the method contract that every environment implementation must satisfy. It exists in TypeScript typings only — at runtime the contract is implicit (duck-typed). Both Env (proto-chain) and EnvMap (Map-stack) declare implements EnvLike in their TypeScript declarations and are fully interchangeable as a result. EnvLike is defined in env-shared.d.ts and can be imported from either entry: import type {EnvLike} from 'deep6/env.js'; // or equivalently: import type {EnvLike} from 'deep6/env-map.js';"
+    },
+    {
+      "id": 42,
+      "page": "env-EnvLike",
+      "title": "When to use",
+      "heading": "When to use",
+      "anchor": "when-to-use",
+      "text": "Most callers never need EnvLike directly — just pass new Env() or new EnvMap() to unify()>) and the type system handles the rest. EnvLike is useful when: Writing custom Unifier subclasses that should accept any conforming environment, not just Env. Writing helpers around unify() that want to abstract over the implementation choice. Implementing a third environment class — declare it implements EnvLike and TypeScript will check that every method is present with the right signature."
+    },
+    {
+      "id": 43,
+      "page": "env-EnvLike",
+      "title": "When to use",
+      "heading": "Interface",
+      "anchor": "interface",
+      "text": "export interface EnvLike { depth: number; options: Record ; push(): void; pop(): void; revert(depth: number): void; bindVar(name1: string | symbol, name2: string | symbol): void; bindVal(name: string | symbol, val: unknown): void; isBound(name: string | symbol): boolean; isAlias(name1: string | symbol, name2: string | symbol): boolean; get(name: string | symbol): unknown; getAllValues(): Array ; } The two public properties: depth — the current generation number; starts at 0. options — behavioural flags read by unify() (openObjects, openArrays, openMaps, openSets, circular, loose, ignoreFunctions, signedZero, symbols). Internal storage is intentionally absent from the contract — implementations are free to choose. Env keeps two parallel null-prototype objects; EnvMap keeps Map stacks. Callers should never touch implementation-specific fields. The methods are described in detail on the Env page; the semantic behaviour is identical across implementations."
+    },
+    {
+      "id": 44,
+      "page": "env-EnvLike",
+      "title": "When to use",
+      "heading": "Custom implementations",
+      "anchor": "custom-implementations",
+      "text": "A custom environment is any class with the methods above. Pass an instance as the third argument to unify() and the runtime accepts it — unify() checks for the isBound method to distinguish an environment from an options bag. Example skeleton: import type {EnvLike} from 'deep6/env.js'; class MyEnv implements EnvLike { depth = 0; options = {}; push() { / ... / } pop() { / ... / } revert(depth: number) { / ... / } bindVar(n1: string | symbol, n2: string | symbol) { / ... / } bindVal(name: string | symbol, val: unknown) { / ... / } isBound(name: string | symbol) { / ... / return false; } isAlias(n1: string | symbol, n2: string | symbol) { / ... / return false; } get(name: string | symbol) { / ... / return undefined; } getAllValues() { return []; } }"
+    },
+    {
+      "id": 45,
+      "page": "env-EnvLike",
+      "title": "When to use",
+      "heading": "See also",
+      "anchor": "see-also",
+      "text": "Env — the default proto-chain implementation; methods documented here. EnvMap — the Map-stack alternative implementation. unify()>) — accepts any EnvLike instance via duck-typed dispatch."
+    },
+    {
+      "id": 46,
+      "page": "env-EnvMap",
+      "title": "When to use",
+      "heading": "When to use",
+      "anchor": "",
+      "text": "This class is an alternative implementation of an environment object based on Map stacks. It is a sibling of Env and conforms to the same EnvLike contract; either can be passed to unify()>) and they are interchangeable. EnvMap is defined in env-map.js and can be accessed like that: import {EnvMap} from 'deep6/env-map.js';"
+    },
+    {
+      "id": 47,
+      "page": "env-EnvMap",
+      "title": "When to use",
+      "heading": "When to use",
+      "anchor": "when-to-use",
+      "text": "Both implementations satisfy the same contract, but they have different performance profiles depending on workload shape: Env (proto-chain) is the default and is used internally when unify() is called without an explicit environment. It is fast for small environments and shallow nesting. EnvMap (Map-stack) is faster on workloads with many distinct variable names per frame — particularly the alias-binding hot path and accumulating-symbol scenarios. The internal Map-of-name→value lookup avoids the dict-mode-deopt pressure that the proto-chain version pays once enough symbol-named bindings accumulate. For solver-style consumers (e.g., yopl) where the binding count is large, EnvMap measures 4–8× faster on synthetic aggregate benchmarks. For occasional equal() / match() calls with small inputs, the difference is negligible — stick with the default."
+    },
+    {
+      "id": 48,
+      "page": "env-EnvMap",
+      "title": "When to use",
+      "heading": "Opting in",
+      "anchor": "opting-in",
+      "text": "unify() accepts any EnvLike instance as its third argument: import {unify, variable} from 'deep6/unify.js'; import {EnvMap} from 'deep6/env-map.js'; const x = variable('x'), y = variable('y'), env = new EnvMap(); const result = unify({a: x, b: y}, {a: 1, b: 2}, env); result === env; // true x.get(env); // 1 y.get(env); // 2 Variable and Unifier instances are environment-agnostic — they work identically against either implementation through the EnvLike method API."
+    },
+    {
+      "id": 49,
+      "page": "env-EnvMap",
+      "title": "When to use",
+      "heading": "Class: EnvMap",
+      "anchor": "class-envmap",
+      "text": "This class defines objects with the following public properties: depth — an integer value of the depth, the current generation number. The initial value is 0. options — a plain object holding the behavioural flags read by unify(). Initially empty. The class defines exactly the methods specified by EnvLike: push(), pop(), revert(depth), bindVar(name1, name2), bindVal(name, value), isBound(name), isAlias(name1, name2), get(name), getAllValues(). Their behavioural semantics match Env — only the underlying storage differs."
+    },
+    {
+      "id": 50,
+      "page": "env-EnvMap",
+      "title": "When to use",
+      "heading": "Implementation notes",
+      "anchor": "implementation-notes",
+      "text": "Internally EnvMap keeps two parallel stacks indexed by depth: valuesStack: Map[] — per-frame Map from variable name to bound value. variablesStack: Map[] — per-frame Map from variable name to the alias Set it belongs to. Frames are lazily allocated — pushing a generation does not allocate a Map until the first write at that depth. Lookups (get(), isBound(), isAlias()) walk the stack top→bottom and stop at the first hit, giving the expected shadowing semantics. bindVar() merges alias Sets by union; bindVal() propagates a binding to every member of the alias Set in the top frame."
+    },
+    {
+      "id": 51,
+      "page": "env-EnvMap",
+      "title": "When to use",
+      "heading": "See also",
+      "anchor": "see-also",
+      "text": "EnvLike — the method contract implemented by both classes. Env — the default proto-chain implementation. unify()>) — accepts either implementation as its third argument."
+    },
+    {
+      "id": 52,
+      "page": "env-Unifier",
+      "title": "API",
+      "heading": "API",
+      "anchor": "",
+      "text": "This is a technical class that is used as a marker (a base) for all unifiers. It defines no properties or methods. It is only purpose is to be used in the implementation of isUnifier()>). It is defined in env and can be accessed like that: import {Unifier, any} from 'deep6/env.js'; The current definition: class Unifier {}"
+    },
+    {
+      "id": 53,
+      "page": "env-Unifier",
+      "title": "API",
+      "heading": "API",
+      "anchor": "api",
+      "text": "While Unifier does not define any methods it is assumed that supported objects follow the Unifier protocol and define the following method: unify(val, ls, rs, env) — a function that returns a boolean value to indicate success/failure of the unification. It takes the following arguments: val — an arbitrary value to unify with. ls — a stack of left arguments waiting to be unified at this point. rs — a stack of right arguments corresponding to ls waiting to be unified at this point. env — an environment to be used to resolve variables. In most cases, the implementation pushes the appropriate values to ls and rs stacks and returns true leaving the actual unification to be done later. Example: // a unifier to test values for 0 class IsZero extends Unifier { unify(val, ls, rs, env) { // shortcuts if (val === 0 || val === any || val instanceof IsZero) return true; // actual work ls.push(0); rs.push(val); return true; } }"
+    },
+    {
+      "id": 54,
+      "page": "env-Variable",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "This is a class that defines instances of logical variables. It is one of the major parts of the unification process and logical solvers. Variable is based on Unifier and provides a useful helpers to deal with environments (see Env for more details). It is defined in env and can be accessed like that: import {Env, Variable} from 'deep6/env.js'; Usually a helper factory function is used to create instances of Variable: variable()>)."
+    },
+    {
+      "id": 55,
+      "page": "env-Variable",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "Let's redo the example from Env: const env = new Env(), a = new Variable('a'), // can be accessed as 'a' b = new Variable(), // anonymous c = new Variable(); // anonymous a.isBound(env); // false b.isBound(env); // false c.isBound(env); // false // push a generation frame env.push(); env.bindVal(a.name, 1); a.isBound(env); // true b.isBound(env); // false c.isBound(env); // false a.get(env); // 1 // push a generation frame env.push(); a.isBound(env); // true b.isBound(env); // false c.isBound(env); // false env.bindVar(c.name, b.name); a.isBound(env); // true b.isBound(env); // false c.isBound(env); // false env.isAlias(a.name, b.name); // false env.isAlias(b.name, c.name); // true env.isAlias(c.name, a.name); // false a.isAlias(b, env); // false b.isAlias(c, env); // true c.isAlias(a, env); // false env.bindVal(b.name, 2); a.isBound(env); // true b.isBound(env); // true c.isBound(env); // true a.get(env); // 1 b.get(env); // 2 c.get(env); // 2 // drop a generation frame env.pop(); a.isBound(env); // true b.isBound(env); // false c.isBound(env); // false All attributes (bound, aliased) are recorded in an environment, not in a variable itself. It allows using the same variable object with different environments at the same time. const x = new Variable(), env1 = new Env(), env2 = new Env(); x.isBound(env1); // false x.isBound(env2); // false env1.bindVal(x.name, 1); x.isBound(env1); // true x.isBound(env2); // false x.get(env1); // 1 env2.bindVal(x.name, 'two'); x.isBound(env1); // true x.isBound(env2); // true x.get(env1); // 1 x.get(env2); // 'two'"
+    },
+    {
+      "id": 56,
+      "page": "env-Variable",
+      "title": "Introduction",
+      "heading": "Class Variable",
+      "anchor": "class-variable",
+      "text": "This class defines objects with the following properties: name — a string or a symbol that is unique for this logical variable. It is possible to create several instances of Variable with the same name. In this case, logically it will be the same logical variable. The class defines the following methods:"
+    },
+    {
+      "id": 57,
+      "page": "env-Variable",
+      "title": "Introduction",
+      "heading": "constructor([name])",
+      "anchor": "constructorname",
+      "text": "The constructor creates a logical variable with a given name. It takes the following arguments: name — an optional string or a symbol value that is unique for this logical variable. If it is not supplied or falsy (an empty string), a unique symbol value is generated. This value is stored as name property so it can be accessed later."
+    },
+    {
+      "id": 58,
+      "page": "env-Variable",
+      "title": "Introduction",
+      "heading": "isBound(env)",
+      "anchor": "isboundenv",
+      "text": "It is a convenience method that corresponds to env.isBound(name). The method returns a truthy value if a variable is already bound to a value. Computationally it is very cheap (O(1)). It takes the following arguments: env — an environment object (see Env). The current implementation: isBound(env) { return env.isBound(this.name); }"
+    },
+    {
+      "id": 59,
+      "page": "env-Variable",
+      "title": "Introduction",
+      "heading": "isAlias(name, env)",
+      "anchor": "isaliasname-env",
+      "text": "It is a convenience method that corresponds to env.isAlias(name1, name2). The method returns a truthy value if variables are already aliased to each other. Computationally it is very cheap (O(1)). It takes the following arguments: name — a variable name as a string or a symbol or a Variable object. env — an environment object (see Env). The procedure is completely symmetric: const x = new Variable(), y = new Variable(), env = new Env(); env.bindVar(x.name, y.name); x.isAlias(y, env); // true y.isAlias(x, env); // true The current implementation: isAlias(name, env) { return env.isAlias(name instanceof Variable ? name.name : name, this.name); }"
+    },
+    {
+      "id": 60,
+      "page": "env-Variable",
+      "title": "Introduction",
+      "heading": "get(env)",
+      "anchor": "getenv",
+      "text": "It is a convenience method that corresponds to env.get(name). The method returns a value bound to a variable. Computationally it is very cheap (O(1)). It takes the following arguments: env — an environment object (see Env). No checks are done that the variable is bound. Correctness checks should be done externally before calling the method. If a variable is not bound in the environment, get() will return undefined. Example: const a = new Variable(); const value = 1; // some arbitrary value env.bindVal(a.name, value); a.get(env) === value; // true The current implementation: get(env) { return env.get(this.name); }"
+    },
+    {
+      "id": 61,
+      "page": "env-Variable",
+      "title": "Introduction",
+      "heading": "unify(val, ls, rs, env)",
+      "anchor": "unifyval-ls-rs-env",
+      "text": "This method is required by Unifier and used internally. The unification algorithm for a variable: If the variable is bound, we unify its value with val, by pushing them to the ls-rs pair. If val is any, it is unified unconditionally. If val is another variable: If it is bound, we bind the variable to that value. Otherwise, we bind these two variables making them aliased. Bind the variable to val. In all cases, the actual unification is delegated through the ls-rs pair, and the method returns true."
+    },
+    {
+      "id": 62,
+      "page": "env-isUnifier()",
+      "title": "env isUnifier()",
+      "heading": "env isUnifier()",
+      "anchor": "",
+      "text": "This function is used to determine if an object supports a Unifier protocol. It can be used by custom unifiers in some rare cases. It is used internally by unify()>). isUnifier() is defined in env and can be accessed like that: import {isUnifier} from 'deep6/env.js'; The current implementation: const isUnifier = x => x instanceof Unifier; Example of use: import {isUnifier, variable} from 'deep6/env.js'; const x = variable(); isUnifier(x); // true isUnifier(1); // false"
+    },
+    {
+      "id": 63,
+      "page": "env-isVariable()",
+      "title": "env isVariable()",
+      "heading": "env isVariable()",
+      "anchor": "",
+      "text": "This function is used to determine if an object is of Variable class. It is used internally by unify()>). isVariable() is defined in env and can be accessed like that: import {isVariable} from 'deep6/env.js'; The current implementation: const isVariable = x => x instanceof Variable; Example of use: import {isVariable, variable} from 'deep6/env.js'; const x = variable(); isVariable(x); // true isVariable(1); // false"
+    },
+    {
+      "id": 64,
+      "page": "env-variable()",
+      "title": "env variable()",
+      "heading": "env variable()",
+      "anchor": "",
+      "text": "This is a convenient factory function for Variable objects. variable() is defined in env and can be accessed like that: import {variable} from 'deep6/env.js'; The current implementation: const variable = name => new Variable(name); Example of use: import {variable} from 'deep6/env.js'; const x = variable(), // anonymous y = variable('pilot'), // named z = variable(Symbol.for('trend')), // uses a global symbol a = variable('pilot'), // the same as \"y\" above b = variable(Symbol.for('trend')), // the same as \"z\" above c = variable(Symbol('rocket')); // uses a named symbol"
+    },
+    {
+      "id": 65,
+      "page": "env",
+      "title": "env",
+      "heading": "env",
+      "anchor": "",
+      "text": "This module defines the environment and variable-related objects. It is available like that: import {any} from 'deep6/env.js'; The following objects are defined: EnvLike — the method contract every environment implementation satisfies (TypeScript-only type). Env — the default proto-chain implementation. EnvMap — the Map-stack sibling implementation; lives in deep6/env-map.js. Unifier — an interface for custom unifiers. isUnifier(x)>) — returns a truthy value for objects based on Unifier. Variable — a class to create variable objects that can be used with any EnvLike environment. isVariable(x)>) — returns a truthy value for objects based on Variable. [variable([name])]( ) — creates a variable object. any (or \\) — special object that matches anything. Shared primitives (Unifier, Variable, , any and their helpers) also live in deep6/env-shared.js. Both deep6/env.js and deep6/env-map.js re-export them, so existing import {…} from 'deep6/env.js' keeps working unchanged."
+    },
+    {
+      "id": 66,
+      "page": "equal()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "This function compares two JavaScript objects for deep equivalency. It can handle objects with circular dependencies."
+    },
+    {
+      "id": 67,
+      "page": "equal()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "import equal from 'deep6'; // or: import {equal} from 'deep6'; equal({a: [1]}, {a: [1]}); // true equal({a: [1]}, {a: [2]}); // false equal({a: [1]}, {b: [1]}); // false"
+    },
+    {
+      "id": 68,
+      "page": "equal()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 69,
+      "page": "equal()",
+      "title": "Introduction",
+      "heading": "equal(a, b [, options])",
+      "anchor": "equala-b--options",
+      "text": "Arguments: a — a required argument. It can be anything. b — a required argument. It can be anything. options — an optional object. The following optional properties are recognized: circular — a boolean flag. When true, special algorithms are used to detect internal loops in objects. - It is totally safe to turn it on for all objects, but checks will require more memory and more CPU. In some cases, for performance reasons, you may want to turn it off. symbols — a boolean flag. When true, symbol properties would be checked for equivalency as well. - Normally symbol properties are hidden from enumerating using classical means. ignoreFunctions — a boolean flag. When true, if both properties are functions, they are assumed to be equivalent automatically. loose — a boolean flag. When true, primitives are compared with == rather than ===. signedZero — a boolean flag. When true, +0 and -0 are treated as different values. Any other properties documented in unify()>). The default: {circular: true}. The function returns a boolean value, which indicates the equivalence of its first two arguments."
+    },
+    {
+      "id": 70,
+      "page": "equal()",
+      "title": "Introduction",
+      "heading": "Notes",
+      "anchor": "notes",
+      "text": "Implemented using unify()>): const defaultOptions = {circular: true}; const equal = (a, b, options = defaultOptions) => !!unify(a, b, null, options);"
+    },
+    {
+      "id": 71,
+      "page": "isShape()",
+      "title": "isShape()",
+      "heading": "isShape()",
+      "anchor": "",
+      "text": "This is an alias for match()>)."
+    },
+    {
+      "id": 72,
+      "page": "match()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "This function compares a JavaScript object to satisfy a certain structural pattern. It can handle objects with circular dependencies. isShape()>) is an alias of this function."
+    },
+    {
+      "id": 73,
+      "page": "match()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "import {match, any} from 'deep6'; match({a: 1, b: 2}, {a: 1}); // true match({a: 1, b: 2}, {b: 2}); // true match({a: 1, b: 2}, {c: 3}); // false match({a: 1, b: 2}, [1, 2]); // false match({a: 1, b: 2}, {a: any}); // true match({a: 1, b: 2}, {b: any}); // true match({a: 1, b: 2}, {c: any}); // false match({a: 1, b: 2}, any); // true any is used to match any possible value."
+    },
+    {
+      "id": 74,
+      "page": "match()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 75,
+      "page": "match()",
+      "title": "Introduction",
+      "heading": "match(object, pattern [, options])",
+      "anchor": "matchobject-pattern--options",
+      "text": "Arguments: object — a required argument. It can be anything. pattern — a required argument. It can be anything, usually, an object, which lists desired properties, which should be present. options — an optional object. The following optional properties are recognized: openObjects — a boolean flag. When true all objects in pattern are treated as incomplete, which causes to ignore the corresponding extra properties in object. Otherwise, all objects should match exactly. openMaps — a boolean flag. When true all maps in pattern are treated as incomplete, which causes to ignore the corresponding extra properties in object. Otherwise, all maps should match exactly. openSets — a boolean flag. When true all sets in pattern are treated as incomplete, which causes to ignore the corresponding extra properties in object. Otherwise, all sets should match exactly. openArrays — a boolean flag. When true all arrays in pattern are treated as incomplete, which causes to ignore extra trailing elements in object. circular — a boolean flag. When true, special algorithms are used to detect internal loops in objects. - It is totally safe to turn it on for all objects, but checks will require more memory and more CPU. In some cases, for performance reasons, you may want to turn it off. symbols — a boolean flag. When true, symbol properties would be checked for equivalency as well. - Normally symbol properties are hidden from enumerating using classical means. ignoreFunctions — a boolean flag. When true, if both properties are functions, they are assumed to be equivalent automatically. loose — a boolean flag. When true, primitives are compared with == rather than ===. Any other properties documented in Traverse: preprocess()>). The default: {openObjects: true, openArrays: true, openMaps: true, openSets: true, circular: true}. The function returns a boolean value, which indicates that the first argument matches the second."
+    },
+    {
+      "id": 76,
+      "page": "match()",
+      "title": "Introduction",
+      "heading": "Notes",
+      "anchor": "notes",
+      "text": "Implemented using unify()>) and Traverse: preprocess()>): const defaultMatchOptions = {openObjects: true, openArrays: true, openMaps: true, openSets: true, circular: true}; const match = (object, pattern, options = defaultMatchOptions) => { const processedPattern = preprocess(pattern, options), unifyOptions = { circular: options.circular, symbols: options.symbols, loose: options.loose, ignoreFunctions: options.ignoreFunctions }; return !!unify(object, processedPattern, null, unifyOptions); }; The open flags drive preprocess()>), which wraps the pattern's containers with open(). They are not forwarded to unify() directly — the open semantics rides on the wrapped pattern."
+    },
+    {
+      "id": 77,
+      "page": "traverse-assemble()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "Assembles a new object by resolving variables using environment bindings."
+    },
+    {
+      "id": 78,
+      "page": "traverse-assemble()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "Creates a new structure by replacing all Variable instances with their bound values from an Env. Unlike deref()>), this creates a new object rather than modifying in place. import {variable} from 'deep6/env.js'; import unify from 'deep6/unify.js'; import assemble from 'deep6/traverse/assemble.js'; const x = variable('x'); const y = variable('y'); const env = unify({x: 42, y: 'hello'}, {x, y}); const pattern = {a: x, b: [y, x]}; const result = assemble(pattern, env); // result === {a: 42, b: ['hello', 42]}"
+    },
+    {
+      "id": 79,
+      "page": "traverse-assemble()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 80,
+      "page": "traverse-assemble()",
+      "title": "Introduction",
+      "heading": "assemble(source [, env] [, options])",
+      "anchor": "assemblesource--env--options",
+      "text": "Arguments: source — a required value containing variables to resolve. It can be anything. env — an optional Env with variable bindings, or an options object. options — an optional object. The following optional properties are recognized: circular — a boolean flag to handle circular references. symbols — a boolean flag to include symbol properties. allProps — a boolean flag to include non-enumerable properties. context — a custom context object. processObject — a custom object processor. processOther — a custom value processor. processCircular — a custom circular reference processor. registry — a custom type handler registry (flat array of Constructor/handler pairs). filters — custom filter functions. The function returns a new value with all variables replaced."
+    },
+    {
+      "id": 81,
+      "page": "traverse-assemble()",
+      "title": "Introduction",
+      "heading": "Registry",
+      "anchor": "registry",
+      "text": "The assemble module exports registry and filters arrays for custom type handling: import assemble from 'deep6/traverse/assemble.js'; assemble.registry.push(MyClass, processMyClass);"
+    },
+    {
+      "id": 82,
+      "page": "traverse-assemble()",
+      "title": "Introduction",
+      "heading": "Notes",
+      "anchor": "notes",
+      "text": "Implemented using walk()>)."
+    },
+    {
+      "id": 83,
+      "page": "traverse-clone()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "Creates a deep clone of a JavaScript object with support for circular references, custom types, and variables."
+    },
+    {
+      "id": 84,
+      "page": "traverse-clone()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "This is the underlying implementation used by the main clone()>) function. It provides more control over the cloning process through options and custom processors. import clone from 'deep6/traverse/clone.js'; const original = {a: 1, b: {c: 2}, d: new Date()}; const cloned = clone(original); // cloned is a deep copy with new Date instance"
+    },
+    {
+      "id": 85,
+      "page": "traverse-clone()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 86,
+      "page": "traverse-clone()",
+      "title": "Introduction",
+      "heading": "clone(source [, env] [, options])",
+      "anchor": "clonesource--env--options",
+      "text": "Arguments: source — a required value to clone. It can be anything. env — an optional Env for resolving variables during cloning, or an options object. options — an optional object. The following optional properties are recognized: circular — a boolean flag. When true, handles circular references correctly. symbols — a boolean flag. When true, clones symbol properties. allProps — a boolean flag. When true, clones non-enumerable properties. context — a custom context object for processors. processObject — a custom object processor function. processOther — a custom value processor function. processCircular — a custom circular reference processor. registry — a custom type handler registry (flat array of Constructor/handler pairs). See walk()>). filters — custom filter functions (value, context) => boolean. Return true to indicate the value was handled. See walk()>). The function returns a deep clone of source."
+    },
+    {
+      "id": 87,
+      "page": "traverse-clone()",
+      "title": "Introduction",
+      "heading": "Registry",
+      "anchor": "registry",
+      "text": "The clone module exports registry and filters arrays for extending clone behavior. Each registry handler receives (val, context) and must push the cloned value to context.stackOut: import clone from 'deep6/traverse/clone.js'; // Add custom type cloning clone.registry.push(MyClass, (val, context) => { context.stackOut.push(new MyClass(val.data)); }); Built-in registry handles: Command, Array, Variable, Unifier, Date, RegExp, Map, Promise, URL, Set, typed arrays, DataView, and ArrayBuffer."
+    },
+    {
+      "id": 88,
+      "page": "traverse-clone()",
+      "title": "Introduction",
+      "heading": "Notes",
+      "anchor": "notes",
+      "text": "Implemented using walk()>)."
+    },
+    {
+      "id": 89,
+      "page": "traverse-deref()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "Dereferences variables in place, modifying the original object."
+    },
+    {
+      "id": 90,
+      "page": "traverse-deref()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "Replaces all Variable instances with their bound values from an Env directly in the source object. Unlike assemble()>), this modifies the original object rather than creating a new one. import {variable} from 'deep6/env.js'; import unify from 'deep6/unify.js'; import deref from 'deep6/traverse/deref.js'; const x = variable('x'); const y = variable('y'); const env = unify({x: 42, y: 'hello'}, {x, y}); const obj = {a: x, b: [y, x]}; deref(obj, env); // Modifies obj in place // obj === {a: 42, b: ['hello', 42]}"
+    },
+    {
+      "id": 91,
+      "page": "traverse-deref()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 92,
+      "page": "traverse-deref()",
+      "title": "Introduction",
+      "heading": "deref(source [, env] [, options])",
+      "anchor": "derefsource--env--options",
+      "text": "Arguments: source — a required value containing variables to resolve. It can be anything. This object will be modified in place. env — an optional Env with variable bindings, or an options object. options — an optional object. The following optional properties are recognized: circular — a boolean flag to handle circular references. symbols — a boolean flag to include symbol properties. allProps — a boolean flag to include non-enumerable properties. context — a custom context object. processObject — a custom object processor. processOther — a custom value processor. processCircular — a custom circular reference processor. registry — a custom type handler registry (flat array of Constructor/handler pairs). filters — custom filter functions. The function returns the modified source with variables replaced."
+    },
+    {
+      "id": 93,
+      "page": "traverse-deref()",
+      "title": "Introduction",
+      "heading": "Registry",
+      "anchor": "registry",
+      "text": "The deref module exports registry and filters arrays: import deref from 'deep6/traverse/deref.js'; deref.registry.push(MyClass, processMyClass);"
+    },
+    {
+      "id": 94,
+      "page": "traverse-deref()",
+      "title": "Introduction",
+      "heading": "Notes",
+      "anchor": "notes",
+      "text": "Implemented using walk()>). This is more memory-efficient than assemble()>) when you don't need to preserve the original."
+    },
+    {
+      "id": 95,
+      "page": "traverse-preprocess()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "Preprocesses patterns for unification by wrapping objects with open/soft markers."
+    },
+    {
+      "id": 96,
+      "page": "traverse-preprocess()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "Prepares objects for pattern matching by marking them as \"open\" (can have extra properties) or \"exact\" (must match exactly). Used internally by match()>). import preprocess from 'deep6/traverse/preprocess.js'; import unify from 'deep6/unify.js'; // Open pattern - matches objects with at least these properties const openPattern = preprocess({a: 1}, {openObjects: true}); // Closed pattern - matches objects with exactly these properties const closedPattern = preprocess({a: 1}, {openObjects: false});"
+    },
+    {
+      "id": 97,
+      "page": "traverse-preprocess()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 98,
+      "page": "traverse-preprocess()",
+      "title": "Introduction",
+      "heading": "preprocess(pattern [, options])",
+      "anchor": "preprocesspattern--options",
+      "text": "Arguments: pattern — a required pattern object to preprocess. options — an optional object. The following optional properties are recognized: openObjects — a boolean flag. When true, objects can have extra properties (default: depends on caller). openArrays — a boolean flag. When true, arrays can have extra elements. openMaps — a boolean flag. When true, Maps can have extra entries. openSets — a boolean flag. When true, Sets can have extra elements. circular — a boolean flag to handle circular references. symbols — a boolean flag to include symbol properties. allProps — a boolean flag to include non-enumerable properties. context — a custom context object. processObject — a custom object processor. processOther — a custom value processor. processCircular — a custom circular reference processor. registry — a custom type handler registry (flat array of Constructor/handler pairs). See walk()>). filters — custom filter functions. See walk()>). The function returns a preprocessed pattern ready for unify()>)."
+    },
+    {
+      "id": 99,
+      "page": "traverse-preprocess()",
+      "title": "Introduction",
+      "heading": "Registry",
+      "anchor": "registry",
+      "text": "The preprocess module exports registry and filters arrays for custom type handling: import preprocess from 'deep6/traverse/preprocess.js'; // Custom type: pass through without wrapping import {processOther} from 'deep6/traverse/walk.js'; preprocess.registry.push(MyClass, processOther); Built-in registry handles: Command, Array, Variable, Unifier, Date, RegExp, Map, Set, URL, Promise, typed arrays, DataView, ArrayBuffer. Non-container types pass through unchanged."
+    },
+    {
+      "id": 100,
+      "page": "traverse-preprocess()",
+      "title": "Introduction",
+      "heading": "Notes",
+      "anchor": "notes",
+      "text": "Implemented using walk()>). The main match()>) function uses this internally with {openObjects: true, openArrays: true, openMaps: true, openSets: true, circular: true} by default."
+    },
+    {
+      "id": 101,
+      "page": "traverse-walk()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "Walks an object tree non-recursively, visiting all values with customizable processors."
+    },
+    {
+      "id": 102,
+      "page": "traverse-walk()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "This is the foundation traversal module used by clone, assemble, deref, and preprocess. It uses a stack-based approach to avoid recursion limits and handles circular references. import walk from 'deep6/traverse/walk.js'; const result = []; walk( {a: 1, b: {c: 2}}, { processOther: (v, ctx) => result.push(v), circular: true } ); // result contains all primitive values: [2, 1] // (reverse order because the stack processes depth-first)"
+    },
+    {
+      "id": 103,
+      "page": "traverse-walk()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 104,
+      "page": "traverse-walk()",
+      "title": "Introduction",
+      "heading": "walk(o [, options])",
+      "anchor": "walko--options",
+      "text": "Arguments: o — a required value to traverse. It can be anything. options — an optional object. The following optional properties are recognized: processObject — a function (object, context) => void called for each plain object (not matched by the registry or filters). Default: pushes all property values onto the stack. processOther — a function (value, context) => void called for non-object values (primitives, null, and ). Default: no-op. processCircular — a function (value, context) => void called when an already-seen object is encountered. Default: no-op. registry — a flat array of Constructor/handler pairs: [Type1, handler1, Type2, handler2, ...]. When an object is instanceof a registered type, the corresponding handler is called instead of processObject. Default: the built-in registry export. filters — an array of predicate functions (value, context) => boolean. Called for objects that don't match the registry. Return true to indicate the value was fully handled. Default: empty. circular — a boolean flag to enable circular reference detection via a seen Map. symbols — a boolean flag. When true, symbol properties are included. allProps — a boolean flag. When true, non-enumerable properties are included. context — a custom context object. Its properties are preserved and available to all processors. The walk function returns nothing. Results are collected through the context object (typically context.stackOut)."
+    },
+    {
+      "id": 105,
+      "page": "traverse-walk()",
+      "title": "Introduction",
+      "heading": "Context object",
+      "anchor": "context-object",
+      "text": "The following properties are set by walk on the context object and available to all processors: stack — the processing stack. Push values here to schedule them for traversal. seen — a Map tracking visited objects (present when circular: true, otherwise null). symbols — reflects the symbols option. allProps — reflects the allProps option. Processors and registry handlers may set additional properties (e.g., stackOut, env)."
+    },
+    {
+      "id": 106,
+      "page": "traverse-walk()",
+      "title": "Introduction",
+      "heading": "Registry and filters",
+      "anchor": "registry-and-filters",
+      "text": "The registry is a flat array iterated in steps of 2: [Type1, handler1, Type2, handler2, ...]. For each object encountered, if o instanceof Type, the corresponding handler (object, context) => void is called. The first match wins. Extend with: import {registry} from 'deep6/traverse/walk.js'; registry.push(MyClass, (val, context) => { // handle MyClass instances context.stackOut.push(val); // or push children to context.stack }); Filters are a plain array of predicate functions. They are checked for objects that don't match any registry entry. Each filter receives (object, context) and returns true if the value was handled."
+    },
+    {
+      "id": 107,
+      "page": "traverse-walk()",
+      "title": "Introduction",
+      "heading": "Processor factories",
+      "anchor": "processor-factories",
+      "text": "Two factory functions create standard processors that handle post-processing: processObject(postProcess, postProcessSeen) — returns a processor for plain objects and arrays. It pushes a Command onto the stack for post-processing, then pushes all property values. postProcessSeen is used instead of postProcess when circular tracking is active. processMap(postProcess, postProcessSeen) — same pattern for Maps. Pushes all Map values onto the stack. The postProcess callbacks are called as methods on a Command, so this.s is the source object being processed."
+    },
+    {
+      "id": 108,
+      "page": "traverse-walk()",
+      "title": "Introduction",
+      "heading": "Command class",
+      "anchor": "command-class",
+      "text": "Command is a deferred action pushed onto the walk stack. When popped, processCommand calls this.f(context). The this.s property holds the source object. This is how post-processing works: the command is pushed before the children, so it fires after all children have been processed. import {Command, processCommand} from 'deep6/traverse/walk.js'; // Custom post-processor function myPostProcess(context) { const source = this.s; // context.stackOut has processed children }"
+    },
+    {
+      "id": 109,
+      "page": "traverse-walk()",
+      "title": "Introduction",
+      "heading": "Circular class",
+      "anchor": "circular-class",
+      "text": "Circular is a marker wrapping an already-seen object. It is pushed to context.stackOut by the default processCircular. Post-processors check for Circular instances to resolve back-references."
+    },
+    {
+      "id": 110,
+      "page": "traverse-walk()",
+      "title": "Introduction",
+      "heading": "Exports",
+      "anchor": "exports",
+      "text": "All exports are named. The default export is walk. walk — the main traversal function (also walk.Command for convenience). Command — deferred processing command class. Circular — marker class for circular references. registry — default type handler registry (flat array). filters — default filter array (initially empty). processOther — pushes value to context.stackOut. processCircular — pushes new Circular(value) to context.stackOut. processObject(fn, fnSeen) — factory for object/array processors. processMap(fn, fnSeen) — factory for Map processors. processCommand — executes a Command's function. processVariable — resolves a Variable via context.env or passes it through. getObjectData(object, context) — returns {descriptors, keys} respecting symbols/allProps flags. buildNewObject(source, descriptors, keys, stackOut, wrap) — reconstructs an object from processed values on stackOut. buildNewMap(keys, stackOut, wrap) — reconstructs a Map from processed values on stackOut. postObjectCircular(source, descriptors, keys, context) — reconstructs an object with circular reference resolution. postMapCircular(source, context) — reconstructs a Map with circular reference resolution. setObject(seen, source, value) — resolves deferred circular reference actions. replaceObject(upTo, object, stackOut) — replaces stackOut tail with a single object (used when source is unchanged)."
+    },
+    {
+      "id": 111,
+      "page": "traverse-walk()",
+      "title": "Introduction",
+      "heading": "Notes",
+      "anchor": "notes",
+      "text": "Built-in registry handles: Command, Array, Date, RegExp, Map, Set, URL, Promise, typed arrays, DataView, ArrayBuffer. Of these, only Array and Map actually recurse into children (via processObject/processMap); Date, RegExp, Set, Promise, URL, typed arrays, DataView, and ArrayBuffer are mapped to nop (no traversal). The default processObject handles plain objects (those not matched by the registry) and is what makes naked {...} and [...] recurse. Cycle detection only fires for the recursing types — tracking atomic-leaf values would spuriously rewrite reused leaves as Circular placeholders on second visit. If a custom registry handler recurses into children (pushes onto context.stack), the type it handles is implicitly considered recursable."
+    },
+    {
+      "id": 112,
+      "page": "unifiers-matchCondition()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "Matches values using a custom predicate function."
+    },
+    {
+      "id": 113,
+      "page": "unifiers-matchCondition()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "This unifier provides maximum flexibility by allowing you to define custom matching logic with a predicate function. The function receives the value being unified and the unification context. import matchCondition from 'deep6/unifiers/matchCondition.js'; import unify from 'deep6/unify.js'; // Match positive numbers const isPositive = matchCondition(val => typeof val === 'number' && val > 0); unify(42, isPositive); // true unify(-5, isPositive); // false"
+    },
+    {
+      "id": 114,
+      "page": "unifiers-matchCondition()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 115,
+      "page": "unifiers-matchCondition()",
+      "title": "Introduction",
+      "heading": "matchCondition(f)",
+      "anchor": "matchconditionf",
+      "text": "Arguments: f — a required predicate function with signature (val, ls, rs, env) => boolean. val — the value being unified. ls — the left argument stack. rs — the right argument stack. env — the unification Env. Returns a MatchCondition unifier instance."
+    },
+    {
+      "id": 116,
+      "page": "unifiers-matchCondition()",
+      "title": "Introduction",
+      "heading": "Class: MatchCondition",
+      "anchor": "class-matchcondition",
+      "text": "Extends Unifier."
+    },
+    {
+      "id": 117,
+      "page": "unifiers-matchCondition()",
+      "title": "Introduction",
+      "heading": "Properties",
+      "anchor": "properties",
+      "text": "f — the predicate function."
+    },
+    {
+      "id": 118,
+      "page": "unifiers-matchCondition()",
+      "title": "Introduction",
+      "heading": "Methods",
+      "anchor": "methods",
+      "text": "unify(val, ls, rs, env) — calls the predicate function with the unification context. Returns whatever the predicate returns (truthy/falsy)."
+    },
+    {
+      "id": 119,
+      "page": "unifiers-matchCondition()",
+      "title": "Introduction",
+      "heading": "Examples",
+      "anchor": "examples",
+      "text": "import matchCondition from 'deep6/unifiers/matchCondition.js'; import {match} from 'deep6'; // Match even numbers const isEven = matchCondition(val => typeof val === 'number' && val % 2 === 0); match(4, isEven); // true match(3, isEven); // false // Match non-empty arrays const isNonEmptyArray = matchCondition(val => Array.isArray(val) && val.length > 0); match([1, 2], isNonEmptyArray); // true match([], isNonEmptyArray); // false // Match objects with specific property const hasId = matchCondition(val => val && typeof val === 'object' && 'id' in val); match({id: 123, name: 'test'}, hasId); // true match({name: 'test'}, hasId); // false"
+    },
+    {
+      "id": 120,
+      "page": "unifiers-matchInstanceOf()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "Matches values based on instanceof checks."
+    },
+    {
+      "id": 121,
+      "page": "unifiers-matchInstanceOf()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "This unifier matches values against constructors using the instanceof operator. Can match a single constructor or multiple constructors. import matchInstanceOf from 'deep6/unifiers/matchInstanceOf.js'; import unify from 'deep6/unify.js'; unify(new Date(), matchInstanceOf(Date)); // truthy unify([], matchInstanceOf(Array)); // truthy unify([], matchInstanceOf([Array, Set, Map])); // truthy"
+    },
+    {
+      "id": 122,
+      "page": "unifiers-matchInstanceOf()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 123,
+      "page": "unifiers-matchInstanceOf()",
+      "title": "Introduction",
+      "heading": "matchInstanceOf(types)",
+      "anchor": "matchinstanceoftypes",
+      "text": "Arguments: types — a required constructor function or array of constructor functions to check against. Returns a MatchInstanceOf unifier instance."
+    },
+    {
+      "id": 124,
+      "page": "unifiers-matchInstanceOf()",
+      "title": "Introduction",
+      "heading": "Class: MatchInstanceOf",
+      "anchor": "class-matchinstanceof",
+      "text": "Extends Unifier."
+    },
+    {
+      "id": 125,
+      "page": "unifiers-matchInstanceOf()",
+      "title": "Introduction",
+      "heading": "Properties",
+      "anchor": "properties",
+      "text": "types — array of constructors to match against."
+    },
+    {
+      "id": 126,
+      "page": "unifiers-matchInstanceOf()",
+      "title": "Introduction",
+      "heading": "Methods",
+      "anchor": "methods",
+      "text": "unify(val, ls, rs) — checks if val instanceof Type for any type. Returns true if val is an instance of any configured type. Returns false if val is falsy, a Variable, or not an instance."
+    },
+    {
+      "id": 127,
+      "page": "unifiers-matchInstanceOf()",
+      "title": "Introduction",
+      "heading": "Examples",
+      "anchor": "examples",
+      "text": "import matchInstanceOf from 'deep6/unifiers/matchInstanceOf.js'; import {match} from 'deep6'; // Match Date instances match(new Date(), matchInstanceOf(Date)); // true match('2024-01-01', matchInstanceOf(Date)); // false // Match collection types const isCollection = matchInstanceOf([Array, Set, Map]); match([], isCollection); // true match(new Set(), isCollection); // true match({}, isCollection); // false // Match custom classes class User {} class Admin {} const isUserType = matchInstanceOf([User, Admin]); match(new User(), isUserType); // true match(new Admin(), isUserType); // true"
+    },
+    {
+      "id": 128,
+      "page": "unifiers-matchString()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "Matches strings against regular expressions with optional capture group binding."
+    },
+    {
+      "id": 129,
+      "page": "unifiers-matchString()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "This unifier matches string values against a regular expression and can capture match groups into variables. import matchString from 'deep6/unifiers/matchString.js'; import {variable} from 'deep6/env.js'; import unify from 'deep6/unify.js'; const matches = variable('matches'); const env = unify('user@example.com', matchString(/^(.+)@(.+)$/, matches)); // matches.get(env) === ['user@example.com', 'user', 'example.com']"
+    },
+    {
+      "id": 130,
+      "page": "unifiers-matchString()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 131,
+      "page": "unifiers-matchString()",
+      "title": "Introduction",
+      "heading": "matchString(regexp [, matches] [, props])",
+      "anchor": "matchstringregexp--matches--props",
+      "text": "Arguments: regexp — a required RegExp to match against. matches — an optional value to unify with the full match result array. Typically a Variable or an array pattern. props — an optional value to unify with the match properties object ({index, input}). Typically a Variable or an object pattern. Returns a MatchString unifier instance."
+    },
+    {
+      "id": 132,
+      "page": "unifiers-matchString()",
+      "title": "Introduction",
+      "heading": "Class: MatchString",
+      "anchor": "class-matchstring",
+      "text": "Extends Unifier. The constructor takes the same arguments as the factory function."
+    },
+    {
+      "id": 133,
+      "page": "unifiers-matchString()",
+      "title": "Introduction",
+      "heading": "Properties",
+      "anchor": "properties",
+      "text": "regexp — the RegExp used for matching. matches — the variable for capturing match array. props — the variable for capturing match properties."
+    },
+    {
+      "id": 134,
+      "page": "unifiers-matchString()",
+      "title": "Introduction",
+      "heading": "Methods",
+      "anchor": "methods",
+      "text": "unify(val, ls, rs) — attempts to match val against the regex. Returns the match result (truthy) on success. Returns false if val is a Variable or doesn't match."
+    },
+    {
+      "id": 135,
+      "page": "unifiers-matchString()",
+      "title": "Introduction",
+      "heading": "Examples",
+      "anchor": "examples",
+      "text": "Capture groups with variables: import matchString from 'deep6/unifiers/matchString.js'; import {variable, any} from 'deep6/env.js'; import unify from 'deep6/unify.js'; // Capture email parts using regex groups const matches = variable('matches'); const env = unify('user@example.com', matchString(/^(.+)@(.+)$/, matches)); // matches.get(env) === ['user@example.com', 'user', 'example.com'] // Capture specific groups into individual variables const user = variable('user'); const domain = variable('domain'); const env2 = unify('user@example.com', matchString(/^(.+)@(.+)$/, [any, user, domain])); // user.get(env2) === 'user' // domain.get(env2) === 'example.com' Capture match properties: const props = variable('props'); const env3 = unify('hello world', matchString(/world/, null, props)); // props.get(env3) === {index: 6, input: 'hello world'}"
+    },
+    {
+      "id": 136,
+      "page": "unifiers-matchTypeOf()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "Matches values based on their JavaScript type (typeof result)."
+    },
+    {
+      "id": 137,
+      "page": "unifiers-matchTypeOf()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "This unifier matches values against type names returned by typeof. Can match a single type or multiple types. import matchTypeOf from 'deep6/unifiers/matchTypeOf.js'; import unify from 'deep6/unify.js'; unify('hello', matchTypeOf('string')); // truthy unify(42, matchTypeOf('string')); // false unify(42, matchTypeOf(['string', 'number'])); // truthy"
+    },
+    {
+      "id": 138,
+      "page": "unifiers-matchTypeOf()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 139,
+      "page": "unifiers-matchTypeOf()",
+      "title": "Introduction",
+      "heading": "matchTypeOf(types)",
+      "anchor": "matchtypeoftypes",
+      "text": "Arguments: types — a required type name string or array of type name strings. Valid types are: 'string', 'number', 'boolean', 'undefined', 'object', 'function', 'symbol', 'bigint'. Returns a MatchTypeOf unifier instance."
+    },
+    {
+      "id": 140,
+      "page": "unifiers-matchTypeOf()",
+      "title": "Introduction",
+      "heading": "Class: MatchTypeOf",
+      "anchor": "class-matchtypeof",
+      "text": "Extends Unifier."
+    },
+    {
+      "id": 141,
+      "page": "unifiers-matchTypeOf()",
+      "title": "Introduction",
+      "heading": "Properties",
+      "anchor": "properties",
+      "text": "types — array of type names to match against."
+    },
+    {
+      "id": 142,
+      "page": "unifiers-matchTypeOf()",
+      "title": "Introduction",
+      "heading": "Methods",
+      "anchor": "methods",
+      "text": "unify(val, ls, rs) — checks if typeof val is in the types array. Returns true if the type matches. Returns false if val is a Variable or type doesn't match."
+    },
+    {
+      "id": 143,
+      "page": "unifiers-matchTypeOf()",
+      "title": "Introduction",
+      "heading": "Examples",
+      "anchor": "examples",
+      "text": "import matchTypeOf from 'deep6/unifiers/matchTypeOf.js'; import {match} from 'deep6'; // Match primitive types const isPrimitive = matchTypeOf(['string', 'number', 'boolean', 'bigint']); match(42, isPrimitive); // true match('hello', isPrimitive); // true match({}, isPrimitive); // false // Match any object type const isObject = matchTypeOf('object'); match({}, isObject); // true match(null, isObject); // true (typeof null === 'object')"
+    },
+    {
+      "id": 144,
+      "page": "unifiers-ref()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "Creates a reference variable that binds to a specific value during unification."
+    },
+    {
+      "id": 145,
+      "page": "unifiers-ref()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "The ref unifier is useful for cross-pattern matching where you want to ensure two different parts of a pattern have the same value. It binds a variable to a value and then continues unification. import ref from 'deep6/unifiers/ref.js'; import {variable} from 'deep6/env.js'; import unify from 'deep6/unify.js'; const name = variable('name'); const pattern = { firstName: ref(name, 'John'), lastName: ref(name, 'John'), // Must match same value profile: { displayName: name // Captures the value } }; unify({firstName: 'John', lastName: 'John', profile: {displayName: 'John'}}, pattern); // All references to 'name' must be 'John'"
+    },
+    {
+      "id": 146,
+      "page": "unifiers-ref()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 147,
+      "page": "unifiers-ref()",
+      "title": "Introduction",
+      "heading": "ref(variable, value)",
+      "anchor": "refvariable-value",
+      "text": "Arguments: variable — a required variable name (string) or Variable instance to reference. value — a required value to bind to the variable. Returns a Ref unifier instance. The Ref class is exported as a named export of the module, and is also accessible as ref.Ref. import {ref, Ref} from 'deep6/unifiers/ref.js'; const r = ref('name', 42); r instanceof Ref; // true"
+    },
+    {
+      "id": 148,
+      "page": "unifiers-ref()",
+      "title": "Introduction",
+      "heading": "Class: Ref",
+      "anchor": "class-ref",
+      "text": "Extends Variable."
+    },
+    {
+      "id": 149,
+      "page": "unifiers-ref()",
+      "title": "Introduction",
+      "heading": "Properties",
+      "anchor": "properties",
+      "text": "variable — the referenced Variable instance. value — the value to bind to the variable."
+    },
+    {
+      "id": 150,
+      "page": "unifiers-ref()",
+      "title": "Introduction",
+      "heading": "Methods",
+      "anchor": "methods",
+      "text": "unify(val, ls, rs, env) — binds the referenced variable to both value and val. Always returns true. Pushes bindings to the stacks: value = val and variable = val."
+    },
+    {
+      "id": 151,
+      "page": "unifiers-ref()",
+      "title": "Introduction",
+      "heading": "Examples",
+      "anchor": "examples",
+      "text": "import ref from 'deep6/unifiers/ref.js'; import {variable} from 'deep6/env.js'; import {match} from 'deep6'; // Ensure two fields have the same value const userPattern = { email: ref('contact', 'user@example.com'), contact: { email: variable('contact') } }; match( { email: 'user@example.com', contact: {email: 'user@example.com'} }, userPattern ); // true // Using with variable instances const ageVar = variable('age'); const ageRef = ref(ageVar, 25);"
+    },
+    {
+      "id": 152,
+      "page": "unify()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "This is the most important algorithm of this package. It implements the first-order unification>) algorithm using environments and variables. The unification can be imagined as an advanced version of deep equivalence. It works like that when no variables are used. With variables, it allows ignoring parts of objects or saving them to be retrieved later. The function can deal with incomplete (open) objects and circular references. See Wrapping for details on open/soft matching modes. Out of the box it can compare all builtin JavaScript types (numbers, strings, boolean values, symbols, bigints, undefined values), arrays, common objects, and objects of the following builtin classes: Date, RegExp, Int8Array, Uint8Array, Uint8ClampedArray, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array, BigInt64Array, BigUint64Array, DataView, ArrayBuffer, Set, Map, URL. This list can be extended for any custom class. It is defined in unify and can be accessed like that: import unify from 'deep6/unify.js'; The main module provides handy helpers based on unify(): equal()>) for deep equivalence. match()>) or isShape()>) for pattern matching."
+    },
+    {
+      "id": 153,
+      "page": "unify()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "import {unify, open, variable, any} from 'deep6/unify.js'; const x = {a: 1, b: 2, c: ['hi!', 42, null, {}]}; // deep equivalence !!unify(x, {b: 2, a: 1, c: ['hi!', 42, null, {}]}); // true // pattern matching !!unify(x, open({a: 1})); // true !!unify(x, open({b: 2})); // true !!unify(x, open({z: 1})); // false !!unify(x, open({a: 2})); // false const z = {}, w = {}; z.z = z; w.z = w; // circular dependencies !!unify(z, w, {circular: true}); // true const v1 = variable(), v2 = variable(), v3 = variable(); // variables const env = unify(x, {a: v1, b: v2, c: v3}); // truth v1.get(env); // 1 v2.get(env); // 2 v3.get(env); // ['hi!', 42, null, {}] // anyvar !!unify(x, {b: any, a: 1, c: any}); // true"
+    },
+    {
+      "id": 154,
+      "page": "unify()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 155,
+      "page": "unify()",
+      "title": "Introduction",
+      "heading": "unify(l, r [, env] [, options])",
+      "anchor": "unifyl-r--env--options",
+      "text": "Arguments: l — a required left value. It can be anything. r — a required right value. It can be anything. env — an optional Env object with existing variable bindings, or an options object. When an options object is passed here, it is used as options and no existing environment is used. options — an optional object. The following optional properties are recognized: circular — a boolean flag. When true, circular references are detected and handled correctly. Without it, circular structures will cause an infinite loop. symbols — a boolean flag. When true, symbol properties are compared. loose — a boolean flag. When true, primitives are compared with == rather than ===. ignoreFunctions — a boolean flag. When true, function values are treated as equivalent. signedZero — a boolean flag. When true, +0 and -0 are treated as different values. openObjects — a boolean flag. When true, plain objects are compared in \"open\" mode (extra properties allowed). openArrays — a boolean flag. When true, arrays are compared in \"open\" mode (extra elements allowed). openMaps — a boolean flag. When true, Maps are compared in \"open\" mode (extra entries allowed). openSets — a boolean flag. When true, Sets are compared in \"open\" mode (extra elements allowed). Returns an Env object with variable bindings on success, or null on failure."
+    },
+    {
+      "id": 156,
+      "page": "unify()",
+      "title": "Introduction",
+      "heading": "unify.registry",
+      "anchor": "unifyregistry",
+      "text": "A flat array of Constructor/handler pairs used to unify registered types: [Type1, handler1, Type2, handler2, ...]. Each handler has the signature (l, r, ls, rs, env) => boolean. It should return true on success and false on failure. To delegate deep comparison of sub-values, push them to ls and rs. Built-in entries handle: Date, RegExp, typed arrays, DataView, ArrayBuffer, Set, Map, URL. Plain objects (prototype Object.prototype or null) and arrays are fast-pathed and skip the registry. To match plain objects by a custom criterion, use unify.filters instead. Extend with: unify.registry.push(MyClass, (l, r, ls, rs, env) => { if (!(l instanceof MyClass) || !(r instanceof MyClass)) return false; ls.push(l.value); rs.push(r.value); return true; });"
+    },
+    {
+      "id": 157,
+      "page": "unify()",
+      "title": "Introduction",
+      "heading": "unify.filters",
+      "anchor": "unifyfilters",
+      "text": "A flat array of predicate/handler pairs: [test1, handler1, test2, handler2, ...]. Each test has the signature (l, r) => boolean and determines whether the handler should run. Each handler has the signature (l, r, ls, rs, env) => boolean. Filters are checked after the registry. They are useful when matching is not based on instanceof but on some other property. unify.filters.push( (l, r) => l.flag || r.flag, // test (l, r, ls, rs, env) => { // handler ls.push(l.name); rs.push(r.name); return true; } );"
+    },
+    {
+      "id": 158,
+      "page": "unify-isOpen()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "Checks if a value is wrapped as \"open\"."
+    },
+    {
+      "id": 159,
+      "page": "unify-isOpen()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "Type guard function to check if a value was wrapped with open()>). import {open, isOpen} from 'deep6/unify.js'; const wrapped = open({a: 1}); isOpen(wrapped); // true isOpen({a: 1}); // false - plain object isOpen(null); // false"
+    },
+    {
+      "id": 160,
+      "page": "unify-isOpen()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 161,
+      "page": "unify-isOpen()",
+      "title": "Introduction",
+      "heading": "isOpen(o)",
+      "anchor": "isopeno",
+      "text": "Arguments: o — any value to check. Returns true if o is a Wrap instance with type 'open', false otherwise."
+    },
+    {
+      "id": 162,
+      "page": "unify-isOpen()",
+      "title": "Introduction",
+      "heading": "Details",
+      "anchor": "details",
+      "text": "Useful for: Type checking before unification Debugging pattern structures Conditional logic based on open/closed semantics"
+    },
+    {
+      "id": 163,
+      "page": "unify-isOpen()",
+      "title": "Introduction",
+      "heading": "See Also",
+      "anchor": "see-also",
+      "text": "open()>) — wrap an object as \"open\". isSoft()>) — check if wrapped as \"soft\". isWrapped()>) — check if wrapped (any type)."
+    },
+    {
+      "id": 164,
+      "page": "unify-isSoft()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "Checks if a value is wrapped as \"soft\"."
+    },
+    {
+      "id": 165,
+      "page": "unify-isSoft()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "Type guard function to check if a value was wrapped with soft()>). import {soft, isSoft} from 'deep6/unify.js'; const wrapped = soft({a: 1}); isSoft(wrapped); // true isSoft(open({a: 1})); // false - different wrap type isSoft({a: 1}); // false - plain object isSoft(null); // false"
+    },
+    {
+      "id": 166,
+      "page": "unify-isSoft()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 167,
+      "page": "unify-isSoft()",
+      "title": "Introduction",
+      "heading": "isSoft(o)",
+      "anchor": "issofto",
+      "text": "Arguments: o — any value to check. Returns true if o is a Wrap instance with type 'soft', false otherwise."
+    },
+    {
+      "id": 168,
+      "page": "unify-isSoft()",
+      "title": "Introduction",
+      "heading": "Details",
+      "anchor": "details",
+      "text": "Useful for: Distinguishing between \"open\" and \"soft\" wrapped objects Debugging pattern structures Type checking before unification"
+    },
+    {
+      "id": 169,
+      "page": "unify-isSoft()",
+      "title": "Introduction",
+      "heading": "See Also",
+      "anchor": "see-also",
+      "text": "soft()>) — wrap an object as \"soft\". isOpen()>) — check if wrapped as \"open\". isWrapped()>) — check if wrapped (any type)."
+    },
+    {
+      "id": 170,
+      "page": "unify-isWrapped()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "Checks if a value is wrapped (open, soft, or any other wrap type)."
+    },
+    {
+      "id": 171,
+      "page": "unify-isWrapped()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "Type guard function to check if a value is a Wrap instance. Wrap objects are created by open()>), soft()>), and other wrapper functions. import {open, soft, isWrapped} from 'deep6/unify.js'; const openObj = open({a: 1}); const softObj = soft({b: 2}); isWrapped(openObj); // true isWrapped(softObj); // true isWrapped({a: 1}); // false - plain object isWrapped(null); // false isWrapped('string'); // false"
+    },
+    {
+      "id": 172,
+      "page": "unify-isWrapped()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 173,
+      "page": "unify-isWrapped()",
+      "title": "Introduction",
+      "heading": "isWrapped(o)",
+      "anchor": "iswrappedo",
+      "text": "Arguments: o — any value to check. Returns true if o is a Wrap instance, false otherwise."
+    },
+    {
+      "id": 174,
+      "page": "unify-isWrapped()",
+      "title": "Introduction",
+      "heading": "Details",
+      "anchor": "details",
+      "text": "This is the most general check for wrapped objects. For more specific checks: isOpen()>) — check specifically for \"open\" wrap isSoft()>) — check specifically for \"soft\" wrap Wrapped objects have these characteristics: They are instances of the internal Wrap class They have a type property indicating the wrap type They have an object property containing the wrapped value"
+    },
+    {
+      "id": 175,
+      "page": "unify-isWrapped()",
+      "title": "Introduction",
+      "heading": "See Also",
+      "anchor": "see-also",
+      "text": "open()>) — wrap an object as \"open\". soft()>) — wrap an object as \"soft\". isOpen()>) — check if wrapped as \"open\". isSoft()>) — check if wrapped as \"soft\"."
+    },
+    {
+      "id": 176,
+      "page": "unify-open()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "Wraps an object to be treated as \"open\" during unification."
+    },
+    {
+      "id": 177,
+      "page": "unify-open()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "Marks an object so that during unification, it can match objects that have additional properties beyond those defined in the pattern. This is the opposite of exact matching. import {open} from 'deep6/unify.js'; import unify from 'deep6/unify.js'; // Open pattern matches objects with at least these properties const pattern = open({a: 1, b: 2}); unify({a: 1, b: 2, c: 3}, pattern); // truthy - extra 'c' is allowed unify({a: 1, b: 2}, pattern); // truthy - exact match unify({a: 1}, pattern); // falsy - missing 'b'"
+    },
+    {
+      "id": 178,
+      "page": "unify-open()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 179,
+      "page": "unify-open()",
+      "title": "Introduction",
+      "heading": "open(o)",
+      "anchor": "openo",
+      "text": "Arguments: o — a required object to wrap. Can be a plain object, array, Map, or Set. Returns a wrapped version of o that will be treated as \"open\" during unification."
+    },
+    {
+      "id": 180,
+      "page": "unify-open()",
+      "title": "Introduction",
+      "heading": "Details",
+      "anchor": "details",
+      "text": "Open objects match counterparts that have at least the same properties/elements: For objects: the counterpart must have all properties of the open object, but can have extras. For arrays: the counterpart must have at least the elements at the same indices. For Maps: the counterpart must have at least the same keys with matching values. For Sets: the counterpart must contain at least the same elements."
+    },
+    {
+      "id": 181,
+      "page": "unify-open()",
+      "title": "Introduction",
+      "heading": "See Also",
+      "anchor": "see-also",
+      "text": "isOpen()>) — check if an object is wrapped as open. soft()>) — wrap an object as \"soft\". isWrapped()>) — check if an object is wrapped. match()>) — uses open semantics by default."
+    },
+    {
+      "id": 182,
+      "page": "unify-soft()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "Wraps an object to be treated as \"soft\" during unification."
+    },
+    {
+      "id": 183,
+      "page": "unify-soft()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "Marks an object as \"soft\" — bidirectional open matching that merges missing properties from each side. When two soft objects are unified, each gains the other's unique properties. import {soft} from 'deep6/unify.js'; import unify from 'deep6/unify.js'; // Soft pattern allows more flexible matching const pattern = soft({a: 1, b: 2}); unify({a: 1, b: 2, c: 3}, pattern); // truthy - extra properties allowed unify({a: 1, b: 2}, pattern); // truthy"
+    },
+    {
+      "id": 184,
+      "page": "unify-soft()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 185,
+      "page": "unify-soft()",
+      "title": "Introduction",
+      "heading": "soft(o)",
+      "anchor": "softo",
+      "text": "Arguments: o — a required object to wrap. Can be a plain object, array, Map, or Set. Returns a wrapped version of o that will be treated as \"soft\" during unification."
+    },
+    {
+      "id": 186,
+      "page": "unify-soft()",
+      "title": "Introduction",
+      "heading": "Details",
+      "anchor": "details",
+      "text": "When an object is marked as \"soft\": Common properties are compared normally. Extra properties on either side are copied to the other side. The soft object is mutated to collect all properties after unification. This is useful for accumulating properties across multiple unifications. See Wrapping for detailed examples."
+    },
+    {
+      "id": 187,
+      "page": "unify-soft()",
+      "title": "Introduction",
+      "heading": "See Also",
+      "anchor": "see-also",
+      "text": "isSoft()>) — check if an object is wrapped as soft. open()>) — wrap an object as \"open\". isWrapped()>) — check if an object is wrapped."
+    },
+    {
+      "id": 188,
+      "page": "unify",
+      "title": "unify",
+      "heading": "unify",
+      "anchor": "",
+      "text": "This module defines the unification function and related objects. It is available like that: import unify from 'deep6/unify.js'; The following objects are exported: Properties defined in env, which are passed through for the convenience: Env — a class to create an environment object. Unifier — an interface for custom unifiers. - isUnifier(x)>) — returns a truthy value for objects based on Unifier. Variable — a class to create variable objects that can be used with Env. - isVariable(x)>) — returns a truthy value for objects based on Variable. - [variable([name])]( ) — creates a variable object. any (or \\) — special object that matches anything. open()>) — wraps an object to be treated as \"open\". isOpen()>) — checks, if an object is wrapped as \"open\". soft()>) — wraps an object to be treated as \"soft\". isSoft()>) — checks, if an object is wrapped as \"soft\". isWrapped()>) — checks, if an object is wrapped. unify.registry — flat array of Constructor/handler pairs for custom type unification. See unify()>). unify.filters — flat array of predicate/handler pairs for custom filter-based unification. See unify()>). The default export of the module is unify()>)."
+    },
+    {
+      "id": 189,
+      "page": "utils-replaceVars()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "",
+      "text": "Template literal function that replaces variables with their bound values."
+    },
+    {
+      "id": 190,
+      "page": "utils-replaceVars()",
+      "title": "Introduction",
+      "heading": "Introduction",
+      "anchor": "introduction",
+      "text": "Creates a template string function that substitutes Variable instances and variable names with their bound values from an Env. Useful for debugging or generating strings from unified variables. import replaceVars from 'deep6/utils/replaceVars.js'; import {variable} from 'deep6/env.js'; import unify from 'deep6/unify.js'; const x = variable('x'); const y = variable('y'); const env = unify({x: 42, y: 'world'}, {x, y}); const template = replaceVars(env); const result = templateThe answer is ${x} and ${y}!; // result === \"The answer is 42 and world!\""
+    },
+    {
+      "id": 191,
+      "page": "utils-replaceVars()",
+      "title": "Introduction",
+      "heading": "API",
+      "anchor": "api",
+      "text": "API"
+    },
+    {
+      "id": 192,
+      "page": "utils-replaceVars()",
+      "title": "Introduction",
+      "heading": "replaceVars(env)",
+      "anchor": "replacevarsenv",
+      "text": "Arguments: env — a required Env containing variable bindings. Returns a template literal function."
+    },
+    {
+      "id": 193,
+      "page": "utils-replaceVars()",
+      "title": "Introduction",
+      "heading": "Template Function",
+      "anchor": "template-function",
+      "text": "The returned function has the signature: (strings: TemplateStringsArray, ...vars) => string strings — the template string parts (provided by JS engine). vars — interpolated values which can be: Variable instances — replaced with variable.get(env). string, number, symbol — treated as variable names, replaced with env.values[name]. Any other value — converted to string directly."
+    },
+    {
+      "id": 194,
+      "page": "utils-replaceVars()",
+      "title": "Introduction",
+      "heading": "Examples",
+      "anchor": "examples",
+      "text": "import replaceVars from 'deep6/utils/replaceVars.js'; import {variable} from 'deep6/env.js'; import unify from 'deep6/unify.js'; const x = variable('x'); const y = variable('y'); const env = unify({x: 42, y: 'world'}, {x, y}); const t = replaceVars(env); // Using Variable instances tValue: ${x}; // \"Value: 42\" // Using variable names as strings tValue: ${'x'}; // \"Value: 42\" // Mixed usage t${x} + ${y} = ${42 + 42}; // \"42 + world = 84\" // Practical debugging example const result = unify(pattern, data); console.log(tMatched: x=${x}, y=${y});"
+    }
+  ]
+}

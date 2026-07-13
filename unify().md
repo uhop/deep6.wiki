@@ -20,7 +20,7 @@ The [main module](./Main-module) provides handy helpers based on `unify()`:
 # Introduction
 
 ```js
-import unify, {open, variable, any} from 'deep6/unify.js';
+import {unify, open, variable, any} from 'deep6/unify.js';
 
 const x = {a: 1, b: 2, c: ['hi!', 42, null, {}]};
 

@@ -20,7 +20,7 @@ For solver-style consumers (e.g., [yopl](https://www.npmjs.com/package/yopl)) wh
 `unify()` accepts any [EnvLike](./env-EnvLike) instance as its third argument:
 
 ```js
-import unify, {variable} from 'deep6/unify.js';
+import {unify, variable} from 'deep6/unify.js';
 import {EnvMap} from 'deep6/env-map.js';
 
 const x = variable('x'),

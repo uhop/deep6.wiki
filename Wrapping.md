@@ -38,7 +38,7 @@ In many cases, we want to check only certain properties. A use case: we got an o
 Example:
 
 ```js
-import unify, {open} from 'deep6/unify.js';
+import {unify, open} from 'deep6/unify.js';
 
 !!unify({a: 1, b: 1}, {a: 1}); // false
 !!unify({a: 1, b: 1}, open({a: 1})); // true
@@ -56,7 +56,7 @@ import unify, {open} from 'deep6/unify.js';
 In some cases, we don't want to mess with properties we are not interested in, but we want to collect missing properties if our common properties are unified. It can be done with a new comparison mode: "soft". In this mode, all common properties are compared, and all other properties are added to a "soft" object:
 
 ```js
-import unify, {soft} from 'deep6/unify.js';
+import {unify, soft} from 'deep6/unify.js';
 
 const x = {a: 1};
 

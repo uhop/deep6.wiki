@@ -1,4 +1,4 @@
-# Dashboard
+# deep6
 
 [![Node.js CI][node-ci-img]][node-ci-url]
 [![NPM version][npm-img]][npm-url]
@@ -28,6 +28,10 @@
 - Unification.
   - Identifying and capturing object fragments.
 
+# Search
+
+&#128269; **[Search this wiki](https://uhop.github.io/wiki-search/app/?wiki=uhop/deep6)** &mdash; ranked, deep-linked search via [wiki-search](https://github.com/uhop/wiki-search); [install the bookmarklet](https://uhop.github.io/wiki-search/) to search in place. Fallback: [GitHub wiki search](https://github.com/search?q=repo%3Auhop%2Fdeep6&type=wikis).
+
 # Documentation
 
 Most popular functions available from the [main module](./Main-module) as named properties:
@@ -50,7 +54,10 @@ Advanced functionality:
     - [isVariable(x)](<./env-isVariable()>) &mdash; returns a truthy value for objects based on `Variable`.
     - [variable([name])](<./env-variable()>) &mdash; creates a variable object.
   - [any](./any) (or [\_](./_)) &mdash; special object that matches anything.
-- [unify(a, b [, env] [, options])](<./unify()>) &mdash; generalized unification of objects.
+- [unify(a, b [, env] [, options])](<./unify()>) &mdash; generalized unification of objects; the [unify](./unify) module page lists everything it re-exports.
+  - [Wrapping](./Wrapping) &mdash; the concept behind open/soft matching.
+  - [open(o)](<./unify-open()>) / [soft(o)](<./unify-soft()>) &mdash; wrap objects for open/soft matching.
+  - [isOpen(x)](<./unify-isOpen()>), [isSoft(x)](<./unify-isSoft()>), [isWrapped(x)](<./unify-isWrapped()>) &mdash; wrapper predicates.
 - Traverse objects (in `traverse/`):
   - [walk(o [, options])](<./traverse-walk()>) &mdash; visit all primitives of an object.
   - [clone(source [, env] [, options])](<./traverse-clone()>) &mdash; deep cloning with full control (underlying implementation).

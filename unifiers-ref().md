@@ -34,7 +34,7 @@ Arguments:
 Returns a `Ref` unifier instance. The `Ref` class is exported as a named export of the module, and is also accessible as `ref.Ref`.
 
 ```js
-import ref, {Ref} from 'deep6/unifiers/ref.js';
+import {ref, Ref} from 'deep6/unifiers/ref.js';
 
 const r = ref('name', 42);
 r instanceof Ref; // true
