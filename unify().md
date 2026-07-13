@@ -63,7 +63,7 @@ Arguments:
 
 - `l` &mdash; a required left value. It can be anything.
 - `r` &mdash; a required right value. It can be anything.
-- `env` &mdash; an optional [Env](./env-Env) object with existing variable bindings, or an options object.
+- `env` &mdash; an optional environment object ([EnvLike](./env-EnvLike)) with existing variable bindings, or an options object.
   - When an options object is passed here, it is used as `options` and no existing environment is used.
 - `options` &mdash; an optional object. The following optional properties are recognized:
   - `circular` &mdash; cycle handling. When `true`, the cheapest cycle-safe algorithm is used (currently `'bisimulation'`). Named modes select the exact semantics:
@@ -80,7 +80,7 @@ Arguments:
   - `openMaps` &mdash; a boolean flag. When `true`, Maps are compared in "open" mode (extra entries allowed).
   - `openSets` &mdash; a boolean flag. When `true`, Sets are compared in "open" mode (extra elements allowed).
 
-Returns an [Env](./env-Env) object with variable bindings on success, or `null` on failure.
+Returns the environment ([EnvLike](./env-EnvLike); a new [EnvMap](./env-EnvMap) when none was passed) with variable bindings on success, or `null` on failure.
 
 ## `unify.registry`
 

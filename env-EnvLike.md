@@ -88,6 +88,6 @@ class MyEnv implements EnvLike {
 
 # See also
 
-- [Env](./env-Env) &mdash; the default proto-chain implementation; methods documented here.
+- [Env](./env-Env) &mdash; the proto-chain sibling implementation; methods documented here.
 - [EnvMap](./env-EnvMap) &mdash; the Map-stack alternative implementation.
 - [unify()](<./unify()>) &mdash; accepts any `EnvLike` instance via duck-typed dispatch.

@@ -7,8 +7,8 @@ import {any} from 'deep6/env.js';
 The following objects are defined:
 
 - [EnvLike](./env-EnvLike) &mdash; the method contract every environment implementation satisfies (TypeScript-only type).
-- [Env](./env-Env) &mdash; the default proto-chain implementation.
-- [EnvMap](./env-EnvMap) &mdash; the Map-stack sibling implementation; lives in `deep6/env-map.js`.
+- [EnvMap](./env-EnvMap) &mdash; the Map-stack implementation, the default used by [unify()](<./unify()>) when no environment is passed; lives in `deep6/env-map.js`.
+- [Env](./env-Env) &mdash; the proto-chain sibling implementation.
 - [Unifier](./env-Unifier) &mdash; an interface for custom unifiers.
   - [isUnifier(x)](<./env-isUnifier()>) &mdash; returns a truthy value for objects based on `Unifier`.
 - [Variable](./env-Variable) &mdash; a class to create variable objects that can be used with any `EnvLike` environment.

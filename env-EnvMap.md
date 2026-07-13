@@ -10,12 +10,12 @@ import {EnvMap} from 'deep6/env-map.js';
 
 Both implementations satisfy the same contract, but they have different performance profiles depending on workload shape:
 
-- [Env](./env-Env) (proto-chain) is the default and is used internally when `unify()` is called without an explicit environment. It is fast for small environments and shallow nesting.
-- `EnvMap` (Map-stack) is faster on workloads with many distinct variable names per frame &mdash; particularly the alias-binding hot path and accumulating-symbol scenarios. The internal `Map`-of-name&rarr;value lookup avoids the dict-mode-deopt pressure that the proto-chain version pays once enough symbol-named bindings accumulate.
+- `EnvMap` (Map-stack) is the default and is used internally when `unify()` is called without an explicit environment. It is faster on workloads with many distinct variable names per frame &mdash; particularly the alias-binding hot path and accumulating-symbol scenarios. The internal `Map`-of-name&rarr;value lookup avoids the dict-mode-deopt pressure that the proto-chain version pays once enough symbol-named bindings accumulate.
+- [Env](./env-Env) (proto-chain) is the opt-in sibling. It is fast for small environments and shallow nesting.
 
-For solver-style consumers (e.g., [yopl](https://www.npmjs.com/package/yopl)) where the binding count is large, `EnvMap` measures 4&ndash;8&times; faster on synthetic aggregate benchmarks. For occasional `equal()` / `match()` calls with small inputs, the difference is negligible &mdash; stick with the default.
+For solver-style consumers (e.g., [yopl](https://www.npmjs.com/package/yopl)) where the binding count is large, `EnvMap` measures 4&ndash;8&times; faster on synthetic aggregate benchmarks. For occasional `equal()` / `match()` calls with small inputs, the difference between the implementations is negligible.
 
-# Opting in
+# Explicit construction
 
 `unify()` accepts any [EnvLike](./env-EnvLike) instance as its third argument:
 
@@ -58,5 +58,5 @@ Frames are lazily allocated &mdash; pushing a generation does not allocate a `Ma
 # See also
 
 - [EnvLike](./env-EnvLike) &mdash; the method contract implemented by both classes.
-- [Env](./env-Env) &mdash; the default proto-chain implementation.
+- [Env](./env-Env) &mdash; the proto-chain sibling implementation.
 - [unify()](<./unify()>) &mdash; accepts either implementation as its third argument.
