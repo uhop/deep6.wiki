@@ -1,6 +1,20 @@
 Long-form release notes for deep6. The README carries cliff-notes (one or two
 lines per release); this page is the canonical history.
 
+## 1.4.0 — 2026-07-13
+
+Two behavioral defaults changed, both for the better; the public surface is otherwise additive.
+
+**Fixed shared-reference equality.** Since 1.1.0, `equal()` rejected structurally-equivalent values when one side reused an object reference the other side spelled out — `equal([T, T], [{v: 1}, {v: 1}])` with a shared `T` returned `false`. The seen-set introduced with cycle support enforced graph isomorphism instead of value equality, and no test covered one-sided sharing for six years. The pattern that surfaced it: stream libraries hoisting structural tokens as module-level singletons while test expectations use fresh literals.
+
+**`circular` is now a semantics enum.** The option accepts `'bisimulation'`, `'closure'`, and `'graph'` in addition to booleans; `true` picks the cheapest algorithm (currently `'bisimulation'`). The three modes form a strictness ladder for what counts as "the value" once sharing and cycles exist: [bisimulation](https://en.wikipedia.org/wiki/Bisimulation) compares only unfolded values (a 1-cycle equals a 2-cycle); `'closure'` additionally requires cycles to close at the same depths on both sides — matching Node's `util.isDeepStrictEqual` semantics, except deep6 is stricter when only one side closes a loop at a shared node; `'graph'` compares pointer structure exactly (the pre-1.4 behavior, retained as an opt-in — it is what `structuredClone` preserves). Sharing is forgiven in every mode except `'graph'`. Full mode documentation: [unify()](<./unify()>).
+
+**`EnvMap` is the default environment.** `unify()` now creates an `EnvMap` when no environment is passed, delivering the 2.7–6.3× end-to-end speedup measured on solver workloads in May. `Env` remains exported and fully supported — pass `new Env()` explicitly to keep the proto-chain implementation. `unify()`'s declared types widened to the `EnvLike` contract (now re-exported from `deep6/unify.js`), and internal binding storage is officially implementation detail — use the method API (`get`, `isBound`, `isAlias`, `getAllValues`).
+
+**Performance.** The new default is measurably faster: the bisimulation pair-memo needs half the bookkeeping of the old index-pairing, making typical acyclic deep-equality ~10% faster than 1.3.1 on top of the `EnvMap` gains; `'closure'` carries a ~25% premium over the old scheme, and `'graph'` costs exactly what 1.3.1 did.
+
+**Housekeeping.** Fleet-standards sweep: license file normalized to verbatim SPDX BSD-3-Clause (GitHub now detects it), wiki gained a sidebar and a [search index](https://uhop.github.io/wiki-search/app/?wiki=uhop/deep6), CI permissions tightened, retired AI-rule mirror files removed. `AGENTS.md`/`ARCHITECTURE.md` no longer ship in the npm tarball (the consumer-facing `llms.txt`/`llms-full.txt` and the `use-deep6` skill still do); `engines.node` dropped (no technical floor — deep6 runs on baseline ES2022). Dev dependencies at latest, including TypeScript 7. Test suite grew 675 → 705, green on Node, Bun, and Deno; docs corrected `env.get(v)` → `env.get(v.name)` in three places.
+
 ## 1.3.1 — 2026-05-09
 
 Bug fix for an `EnvMap`-with-traversal regression that shipped in 1.3.0.
