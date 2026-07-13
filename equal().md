@@ -20,7 +20,7 @@ Arguments:
 - `a` &mdash; a required argument. It can be anything.
 - `b` &mdash; a required argument. It can be anything.
 - `options` &mdash; an optional object. The following optional properties are recognized:
-  - `circular` &mdash; a boolean flag. When `true`, special algorithms are used to detect internal loops in objects.
+  - `circular` &mdash; cycle handling. When `true`, the cheapest cycle-safe algorithm is used (currently `'bisimulation'`); the named modes `'bisimulation'` | `'closure'` | `'graph'` select exact semantics &mdash; see [unify()](<./unify()>) for the full description.
     - It is totally safe to turn it on for all objects, but checks will require more memory and more CPU.
       In some cases, for performance reasons, you may want to turn it off.
   - `symbols` &mdash; a boolean flag. When `true`, symbol properties would be checked for equivalency as well.

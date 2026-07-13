@@ -66,7 +66,11 @@ Arguments:
 - `env` &mdash; an optional [Env](./env-Env) object with existing variable bindings, or an options object.
   - When an options object is passed here, it is used as `options` and no existing environment is used.
 - `options` &mdash; an optional object. The following optional properties are recognized:
-  - `circular` &mdash; a boolean flag. When `true`, circular references are detected and handled correctly. Without it, circular structures will cause an infinite loop.
+  - `circular` &mdash; cycle handling. When `true`, the cheapest cycle-safe algorithm is used (currently `'bisimulation'`). Named modes select the exact semantics:
+    - `'bisimulation'` &mdash; only unfolded values count: shared references compare equal to fresh copies, and cycles compare equal whenever they unfold to the same infinite tree (`1`-cycle equals `2`-cycle). See [bisimulation](https://en.wikipedia.org/wiki/Bisimulation).
+    - `'closure'` &mdash; unfolded values must match **and** cycles must close at the same depths on both sides (`1`-cycle differs from `2`-cycle); sharing is still forgiven. Matches Node's `util.isDeepStrictEqual` semantics, except deep6 is stricter when only one side closes a loop at a shared node.
+    - `'graph'` &mdash; pointer structure is compared: sharing and cycle shape must match exactly (a shared node is not equal to two identical copies). See [graph isomorphism](https://en.wikipedia.org/wiki/Graph_isomorphism) &mdash; here decided in linear time because the walk pairs nodes deterministically from the roots.
+    - Without any of these, circular structures will cause an infinite loop.
   - `symbols` &mdash; a boolean flag. When `true`, symbol properties are compared.
   - `loose` &mdash; a boolean flag. When `true`, primitives are compared with `==` rather than `===`.
   - `ignoreFunctions` &mdash; a boolean flag. When `true`, function values are treated as equivalent.
